@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --foreground: 71 85 105; /* slate-600 */
+  --background: 248 250 252; /* slate-50 */
+  
+  --primary: 13 148 136; /* teal-600 */
+  --primary-foreground: 255 255 255;
+  
+  --secondary: 241 245 249; /* slate-100 */
+  --secondary-foreground: 51 65 85; /* slate-700 */
+  
+  --accent: 16 185 129; /* emerald-500 */
+  --accent-foreground: 255 255 255;
+  
+  --muted: 226 232 240; /* slate-200 */
+  --muted-foreground: 100 116 139; /* slate-500 */
+
+  --card: 255 255 255;
+  --card-foreground: 30 41 59; /* slate-800 */
+  
+  --border: 226 232 240; /* slate-200 */
+  --ring: 13 148 136;
+  
+  --header-bg: 34 38 43; /* #22262b */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --foreground: 148 163 184; /* slate-400 */
+  --background: 15 23 42; /* slate-950 */
+  
+  --primary: 20 184 166; /* teal-500 */
+  --primary-foreground: 255 255 255;
+  
+  --secondary: 30 41 59; /* slate-800 */
+  --secondary-foreground: 148 163 184;
+  
+  --accent: 16 185 129;
+  --accent-foreground: 255 255 255;
+  
+  --muted: 51 65 85; /* slate-700 */
+  --muted-foreground: 100 116 139;
+ 
+  --card: 30 41 59; /* slate-800 */
+  --card-foreground: 241 245 249;
+  
+  --border: 51 65 85;
+  --ring: 20 184 166;
+  
+  --header-bg: 34 38 43;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-premium: 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+  --shadow-premium-hover: 0 4px 8px 0 rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--border));
+  }
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: rgb(var(--card-foreground));
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  button, 
+  [role="button"],
+  select,
+  a {
+    cursor: pointer;
+  }
+  button:disabled,
+  [role="button"]:disabled {
+    cursor: not-allowed;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::selection {
+  background-color: var(--primary) / 0.1;
+  color: var(--primary);
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--muted));
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--primary) / 0.3);
+}
+
+/* Kanban specific horizontal scrollbar */
+.kanban-scrollbar::-webkit-scrollbar {
+  height: 10px;
+  width: 6px;
+}
+
+.kanban-scrollbar::-webkit-scrollbar-track {
+  background: rgba(var(--muted), 0.1);
+  border-radius: 10px;
+  margin: 0 4px;
+}
+
+.kanban-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(var(--muted), 0.5);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.kanban-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary) / 0.5;
+}
+
+.zenith-header {
+  background-color: rgb(var(--header-bg));
+  height: 70px;
+}
+
+/* Premium Select Styling */
+.custom-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.5rem 2.5rem 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0f172a;
+  transition: all 0.2s;
+  cursor: pointer;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.custom-select:focus {
+  outline: none;
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+}
+
+.dark .custom-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-color: #32363b;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+.dark .custom-select:focus {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.2);
+}
+
+/* Utility to hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

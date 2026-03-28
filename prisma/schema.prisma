@@ -1,0 +1,82 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  USER
+}
+
+enum Priority {
+  Low
+  Medium
+  High
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String
+  avatar        String?
+  role          Role      @default(USER)
+  subscription  String    @default("free") // "free", "pro", "enterprise"
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  tasks         Task[]    @relation("AssignedTasks")
+  ownedTasks    Task[]    @relation("OwnedTasks")
+  ownedColumns  Column[]
+  messages      Message[]
+}
+
+model Column {
+  id          String   @id @default(cuid())
+  title       String
+  color       String   @default("#94a3b8")
+  order       Int      @default(0)
+  limit       Int      @default(0)
+  isCollapsed Boolean  @default(false)
+  tasks       Task[]
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Task {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  order       Int      @default(0)
+  priority    Priority @default(Medium)
+  date        String?  @default("Today")
+  columnId    String
+  column      Column   @relation(fields: [columnId], references: [id], onDelete: Cascade)
+  assigneeId  String?
+  assignee    User?    @relation("AssignedTasks", fields: [assigneeId], references: [id])
+  userId      String
+  user        User     @relation("OwnedTasks", fields: [userId], references: [id])
+  tags        String   @default("Task")
+  subtasks    Json?    
+  comments    Int      @default(0)
+  files       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  content   String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
