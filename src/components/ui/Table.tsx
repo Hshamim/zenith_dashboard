@@ -37,7 +37,7 @@ export const TableRow = ({ children, className, striped, ...props }: React.HTMLA
 );
 
 export const TableHead = ({ children, className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) => (
-  <th className={cn("px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest", className)} {...props}>
+  <th className={cn("px-6 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-wider", className)} {...props}>
     {children}
   </th>
 );

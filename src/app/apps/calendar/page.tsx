@@ -12,10 +12,14 @@ import {
   Clock,
   MapPin,
   Calendar as CalendarIcon,
-  MoreVertical
+  MoreVertical,
+  Trash2
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
+import Input, { Textarea } from '@/components/ui/Input';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 import Select from '@/components/ui/Select';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -39,16 +43,19 @@ interface Event {
 
 export default function CalendarPage() {
   const today = new Date();
-  const [currentDate, setCurrentDate] = useState(new Date(2026, 9, 24)); // Start in Oct 2026 for demo consistency
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date(2026, 9, 24));
-  const [events, setEvents] = useState<Event[]>([
-    { id: 1, title: 'Product Review', date: new Date(2026, 9, 24), type: 'work', time: '10:00 AM', duration: '1h', attendees: 4, description: 'Q4 Product roadmap review with the stakeholders.' },
-    { id: 2, title: 'Team Sync', date: new Date(2026, 9, 24), type: 'meeting', time: '2:30 PM', duration: '30m', attendees: 8, description: 'Weekly engineering sync.' },
-    { id: 3, title: 'Design Workshop', date: new Date(2026, 9, 26), type: 'meeting', time: '11:00 AM', duration: '2h', attendees: 3, description: 'Deep dive into the new typography system.' },
-    { id: 4, title: 'Client Call', date: new Date(2026, 9, 28), type: 'social', time: '4:00 PM', duration: '45m', attendees: 2, description: 'Onboarding new enterprise client.' },
-    { id: 5, title: 'Billing Audit', date: new Date(2026, 9, 30), type: 'work', time: '09:00 AM', duration: '3h', attendees: 2, description: 'Monthly financial reconciliation.' },
+  // Demo events are placed relative to today so the calendar never looks stale.
+  const daysFromToday = (n: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + n);
+  const [currentDate, setCurrentDate] = useState(() => daysFromToday(0));
+  const [selectedDate, setSelectedDate] = useState<Date>(() => daysFromToday(0));
+  const [events, setEvents] = useState<Event[]>(() => [
+    { id: 1, title: 'Product Review', date: daysFromToday(0), type: 'work', time: '10:00 AM', duration: '1h', attendees: 4, description: 'Product roadmap review with the stakeholders.' },
+    { id: 2, title: 'Team Sync', date: daysFromToday(0), type: 'meeting', time: '2:30 PM', duration: '30m', attendees: 8, description: 'Weekly engineering sync.' },
+    { id: 3, title: 'Design Workshop', date: daysFromToday(2), type: 'meeting', time: '11:00 AM', duration: '2h', attendees: 3, description: 'Deep dive into the new typography system.' },
+    { id: 4, title: 'Client Call', date: daysFromToday(4), type: 'social', time: '4:00 PM', duration: '45m', attendees: 2, description: 'Onboarding new enterprise client.' },
+    { id: 5, title: 'Billing Audit', date: daysFromToday(6), type: 'work', time: '09:00 AM', duration: '3h', attendees: 2, description: 'Monthly financial reconciliation.' },
   ]);
 
+  const [view, setView] = useState<'day' | 'week' | 'month'>('month');
   const [isAddingEvent, setIsAddingEvent] = useState(false);
   const [newEvent, setNewEvent] = useState({ title: '', time: '09:00 AM', type: 'work' as 'work' | 'meeting' | 'social', description: '' });
 
@@ -100,16 +107,15 @@ export default function CalendarPage() {
 
   return (
     <div className="w-full space-y-6 min-h-screen">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <PageHeader 
-          title="Calendar" 
-          breadcrumbs={["Zenith", "Apps", "Calendar"]} 
-        />
-        <div className="flex items-center gap-3">
-            <Button variant="solid" color="teal" icon={Plus} onClick={() => setIsAddingEvent(true)}>Event</Button>
-            <Button variant="outline" color="slate" onClick={goToToday}>Today</Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Calendar"
+        subtitle="Schedule meetings, set reminders and see your week at a glance."
+        breadcrumbs={["Zenith", "Apps", "Calendar"]}
+        actions={<>
+          <Button variant="outline" color="slate" onClick={goToToday}>Today</Button>
+          <Button variant="solid" color="teal" icon={Plus} onClick={() => setIsAddingEvent(true)}>New Event</Button>
+        </>}
+      />
 
       <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
         {/* Left Side: Calendar Grid */}
@@ -117,24 +123,30 @@ export default function CalendarPage() {
           {/* Calendar Header */}
           <div className="px-8 py-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-[#1a1d21]/30">
              <div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-[0.2em]">{months[currentMonth]} {currentYear}</h2>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">{months[currentMonth]} {currentYear}</h2>
              </div>
              <div className="flex items-center gap-4">
-                <div className="hidden md:flex items-center bg-slate-100 dark:bg-slate-800/50 rounded-lg p-1.5 transition-all">
-                   <button className="px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-white hover:bg-teal-600 rounded transition-all">Day</button>
-                   <button className="px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-white hover:bg-teal-600 rounded transition-all">Week</button>
-                   <button className="px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest bg-teal-600 text-white rounded transition-all shadow-lg active:scale-95">Month</button>
-                </div>
+                <SegmentedControl
+                   label="Calendar view"
+                   className="hidden md:inline-flex"
+                   value={view}
+                   onChange={setView}
+                   options={[
+                     { value: 'day', label: 'Day' },
+                     { value: 'week', label: 'Week' },
+                     { value: 'month', label: 'Month' },
+                   ]}
+                />
                 <div className="flex gap-2">
-                  <Button variant="ghost" color="slate" size="xs" icon={ChevronLeft} onClick={prevMonth} className="p-2.5 rounded-full hover:bg-teal-500/10 hover:text-teal-500 transition-all" />
-                  <Button variant="ghost" color="slate" size="xs" icon={ChevronRight} onClick={nextMonth} className="p-2.5 rounded-full hover:bg-teal-500/10 hover:text-teal-500 transition-all" />
+                  <IconButton icon={ChevronLeft} label="Previous month" onClick={prevMonth} />
+                  <IconButton icon={ChevronRight} label="Next month" onClick={nextMonth} />
                 </div>
              </div>
           </div>
 
           <div className="grid grid-cols-7 border-b border-slate-200 dark:border-slate-800 transition-all bg-slate-50/30 dark:bg-slate-900/10">
             {days.map(day => (
-              <div key={day} className="py-5 text-center text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.15em]">{day}</div>
+              <div key={day} className="py-5 text-center text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{day}</div>
             ))}
           </div>
 
@@ -176,7 +188,7 @@ export default function CalendarPage() {
                         <div 
                           key={event.id}
                           className={cn(
-                            "px-2.5 py-1.5 rounded-md text-[10px] font-bold truncate transition-all hover:scale-[1.03] hover:shadow-sm",
+                            "px-2.5 py-1.5 rounded-md text-[11px] font-bold truncate transition-all hover:scale-[1.03] hover:shadow-sm",
                             event.type === 'work' && "bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20",
                             event.type === 'meeting' && "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20",
                             event.type === 'social' && "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
@@ -186,7 +198,7 @@ export default function CalendarPage() {
                         </div>
                       ))}
                       {dayEvents.length > 3 && (
-                        <div className="text-[9px] font-black text-slate-400 pl-2 uppercase tracking-widest">+ {dayEvents.length - 3} More</div>
+                        <div className="text-[11px] font-bold text-slate-400 pl-2 uppercase tracking-wider">+ {dayEvents.length - 3} More</div>
                       )}
                    </div>
                  </div>
@@ -206,11 +218,11 @@ export default function CalendarPage() {
         <div className="flex flex-col gap-6">
            <div className="bg-white dark:bg-[#22262b] rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl p-8 sticky top-6">
               <div className="flex items-center justify-between mb-8">
-                 <h3 className="text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-[0.2em] flex items-center gap-2.5">
+                 <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2.5">
                     <CalendarIcon className="h-4 w-4 text-teal-500" />
                     Focus: {months[selectedDate.getMonth()].slice(0, 3)} {selectedDate.getDate()}
                  </h3>
-                 <Button variant="ghost" color="slate" size="xs" icon={MoreVertical} className="hover:text-teal-500" />
+                 <IconButton icon={MoreVertical} label="More options" />
               </div>
 
               <div className="space-y-5">
@@ -225,12 +237,17 @@ export default function CalendarPage() {
                            className="p-5 rounded-xl bg-slate-50/50 dark:bg-[#1a1d21]/60 border border-slate-200 dark:border-slate-800/60 group hover:border-teal-500 transition-all border-l-4 border-l-teal-600 shadow-sm"
                          >
                             <div className="flex justify-between items-start mb-2">
-                               <h4 className="text-xs font-black text-slate-800 dark:text-white uppercase tracking-wider">{event.title}</h4>
-                               <button onClick={() => setEvents(events.filter(e => e.id !== event.id))} className="text-slate-300 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all">
-                                  <MoreVertical className="h-3.5 w-3.5" />
-                               </button>
+                               <h4 className="text-sm font-semibold text-slate-800 dark:text-white">{event.title}</h4>
+                               <IconButton
+                                  icon={Trash2}
+                                  label="Delete event"
+                                  size="xs"
+                                  color="rose"
+                                  className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                                  onClick={() => setEvents(events.filter(e => e.id !== event.id))}
+                               />
                             </div>
-                            <div className="flex flex-wrap items-center gap-4 text-[10px] text-slate-500 font-bold mb-4 uppercase tracking-widest">
+                            <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 font-bold mb-4 uppercase tracking-wider">
                                <span className="flex items-center gap-1.5"><Clock className="h-3 w-3 text-teal-600" /> {event.time}</span>
                                <span className="flex items-center gap-1.5"><Users className="h-3 w-3 text-teal-600" /> {event.attendees}</span>
                             </div>
@@ -245,18 +262,18 @@ export default function CalendarPage() {
                         animate={{ opacity: 1 }}
                         className="py-16 text-center border-2 border-dashed border-slate-100 dark:border-slate-800 rounded-2xl"
                       >
-                         <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">No Signals Captured</p>
+                         <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">No events this day</p>
                       </motion.div>
                     )}
                  </AnimatePresence>
               </div>
 
               <div className="mt-10 space-y-3">
-                 <Button fullWidth variant="solid" color="teal" onClick={() => setIsAddingEvent(true)} className="py-4 text-[10px] font-black tracking-[0.2em] shadow-xl shadow-teal-600/20">
-                    CREATE SIGNAL
+                 <Button fullWidth variant="solid" color="teal" size="lg" onClick={() => setIsAddingEvent(true)}>
+                    Add event
                  </Button>
-                 <Button fullWidth variant="ghost" color="slate" className="py-3 text-[10px] font-bold tracking-widest uppercase opacity-60 hover:opacity-100 transition-opacity">
-                    Archive View
+                 <Button fullWidth variant="ghost" color="slate" className="py-3 opacity-60 hover:opacity-100 transition-opacity">
+                    View all events
                  </Button>
               </div>
            </div>
@@ -279,34 +296,32 @@ export default function CalendarPage() {
                  className="relative w-full max-w-lg bg-white dark:bg-[#22262b] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden"
                >
                   <div className="px-8 py-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-white/[0.02]">
-                     <h3 className="text-[13px] font-black text-slate-900 dark:text-white uppercase tracking-[0.2em]">New Schedule Signal</h3>
-                     <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-1">Targeting: {selectedDate.toDateString()}</p>
+                     <h3 className="text-[13px] font-bold text-slate-900 dark:text-white">New event</h3>
+                     <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mt-1">Targeting: {selectedDate.toDateString()}</p>
                   </div>
                   <div className="p-8 space-y-6">
                      <div className="space-y-2">
-                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Initial Title</label>
-                        <input 
+                        <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Initial Title</label>
+                        <Input
                            autoFocus
-                           type="text" 
+                           type="text"
                            placeholder="Enter meeting or task name..."
-                           className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4 text-sm font-medium focus:ring-2 focus:ring-teal-500 outline-none transition-all"
                            value={newEvent.title}
                            onChange={(e) => setNewEvent({...newEvent, title: e.target.value})}
                         />
                      </div>
                      <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                           <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Time Buffer</label>
-                           <input 
-                              type="text" 
+                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Time Buffer</label>
+                           <Input
+                              type="text"
                               placeholder="09:00 AM"
-                              className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4 text-sm font-medium focus:ring-2 focus:ring-teal-500 outline-none"
                               value={newEvent.time}
                               onChange={(e) => setNewEvent({...newEvent, time: e.target.value})}
                            />
                         </div>
                         <div className="space-y-2">
-                           <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Classification</label>
+                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Classification</label>
                            <Select 
                               value={newEvent.type}
                               onChange={(val) => setNewEvent({...newEvent, type: val as any})}
@@ -320,19 +335,18 @@ export default function CalendarPage() {
                         </div>
                      </div>
                      <div className="space-y-2">
-                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Context Description</label>
-                        <textarea 
-                           placeholder="Describe the objective..."
+                        <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Context Description</label>
+                        <Textarea
+                           placeholder="Add a description..."
                            rows={3}
-                           className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4 text-sm font-medium focus:ring-2 focus:ring-teal-500 outline-none transition-all resize-none"
                            value={newEvent.description}
                            onChange={(e) => setNewEvent({...newEvent, description: e.target.value})}
                         />
                      </div>
                   </div>
                   <div className="p-8 bg-slate-50/50 dark:bg-white/[0.01] border-t border-slate-100 dark:border-slate-800 flex gap-3">
-                     <Button fullWidth variant="solid" color="teal" onClick={handleAddEvent} className="py-4 text-[10px] font-black tracking-widest uppercase">CONSOLIDATE SIGNAL</Button>
-                     <Button fullWidth variant="ghost" color="slate" onClick={() => setIsAddingEvent(false)} className="py-4 text-[10px] font-black tracking-widest uppercase">DISCARD</Button>
+                     <Button fullWidth variant="solid" color="teal" size="lg" onClick={handleAddEvent}>Save event</Button>
+                     <Button fullWidth variant="ghost" color="slate" size="lg" onClick={() => setIsAddingEvent(false)}>Cancel</Button>
                   </div>
                </motion.div>
             </div>

@@ -20,6 +20,8 @@ import { cn } from '@/lib/utils';
 import Select from '@/components/ui/Select';
 import Modal from '@/components/ui/Modal';
 import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
+import Input from '@/components/ui/Input';
 import HealthGauge from '@/components/HealthGauge';
 import { calculateHealthScore } from '@/lib/health-engine';
 import { 
@@ -172,54 +174,50 @@ export default function CustomersPage() {
 
   return (
     <div className="w-full space-y-8 pb-16">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <PageHeader 
-          title="Customer Network" 
-          subtitle="Manage your customer relationships and track engagement history."
-          breadcrumbs={["Zenith", "Main", "Customers"]} 
-        />
-        
-        {/* Responsive KPI Grid */}
+      <PageHeader
+        title="Customer Network"
+        subtitle="Manage your customer relationships and track engagement history."
+        breadcrumbs={["Zenith", "Main", "Customers"]}
+        actions={
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full lg:w-auto">
             <div className="flex items-center gap-3 px-3 sm:px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
                 <Users className="h-4 w-4 text-slate-400 shrink-0" />
                 <div className="min-w-0">
-                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Total</p>
-                    <p className="text-sm font-black text-slate-900 dark:text-white leading-none truncate">{stats.total}</p>
+                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-none mb-1">Total</p>
+                    <p className="text-sm font-bold text-slate-900 dark:text-white leading-none truncate">{stats.total}</p>
                 </div>
             </div>
             <div className="flex items-center gap-3 px-3 sm:px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
                 <TrendingUp className="h-4 w-4 text-emerald-500 shrink-0" />
                 <div className="min-w-0">
-                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Revenue</p>
-                    <p className="text-sm font-black text-slate-900 dark:text-white leading-none truncate">${stats.revenue}</p>
+                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-none mb-1">Revenue</p>
+                    <p className="text-sm font-bold text-slate-900 dark:text-white leading-none truncate">${stats.revenue}</p>
                 </div>
             </div>
             <div className="flex items-center gap-3 px-3 sm:px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl col-span-2 sm:col-span-1">
                 <AlertTriangle className="h-4 w-4 text-rose-500 shrink-0" />
                 <div className="min-w-0">
-                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Risk</p>
-                    <p className="text-sm font-black text-slate-900 dark:text-white leading-none truncate">{stats.risk}</p>
+                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-none mb-1">Risk</p>
+                    <p className="text-sm font-bold text-slate-900 dark:text-white leading-none truncate">{stats.risk}</p>
                 </div>
             </div>
         </div>
-      </div>
+        }
+      />
 
       {/* Control Bar - Lighter */}
       <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-        <div className="relative w-full md:w-80">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-          <input 
-            type="text"
-            placeholder="Search customers..."
-            value={searchTerm}
-            onChange={(e) => {
-              setSearchTerm(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="w-full pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500/50 transition-all text-slate-900 dark:text-white font-medium"
-          />
-        </div>
+        <Input
+          icon={Search}
+          wrapperClassName="w-full md:w-80"
+          type="text"
+          placeholder="Search customers..."
+          value={searchTerm}
+          onChange={(e) => {
+            setSearchTerm(e.target.value);
+            setCurrentPage(1);
+          }}
+        />
         
         <div className="flex items-center gap-3 w-full md:w-auto">
           <Select 
@@ -290,7 +288,7 @@ export default function CustomersPage() {
                     <TableCell>
                       <div className="flex items-center gap-3">
                         <div className="h-10 w-10 rounded-lg bg-slate-50 dark:bg-slate-800 flex items-center justify-center border border-slate-100 dark:border-slate-700 shrink-0">
-                          <span className="text-xs font-black text-slate-600 dark:text-slate-400">
+                          <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
                             {customer.name.split(' ').map(n => n[0]).join('')}
                           </span>
                         </div>
@@ -307,7 +305,7 @@ export default function CustomersPage() {
                           customer.status === 'Active' ? "bg-emerald-500" :
                           customer.status === 'Banned' ? "bg-rose-500" : "bg-slate-300"
                         )} />
-                        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{customer.status}</span>
+                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">{customer.status}</span>
                       </div>
                     </TableCell>
                     <TableCell>
@@ -316,28 +314,27 @@ export default function CustomersPage() {
                       </div>
                     </TableCell>
                     <TableCell className="text-right">
-                      <p className="text-sm font-black text-slate-900 dark:text-white tracking-widest">{customer.amount}</p>
+                      <p className="text-sm font-bold text-slate-900 dark:text-white tracking-wider">{customer.amount}</p>
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 lg:opacity-40 transition-opacity">
-                        <button 
+                        <IconButton
+                          icon={Edit2}
+                          label="Edit customer"
                           onClick={() => handleOpenModal(customer)}
-                          className="p-1.5 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-400 hover:text-teal-600 rounded-md transition-colors"
-                        >
-                          <Edit2 className="h-4 w-4" />
-                        </button>
-                        <button 
+                        />
+                        <IconButton
+                          icon={Trash2}
+                          label="Delete customer"
+                          color="rose"
                           onClick={() => handleDeleteClick(customer)}
-                          className="p-1.5 hover:bg-rose-50 dark:hover:bg-rose-500/10 text-slate-400 hover:text-rose-600 rounded-md transition-colors"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
+                        />
                       </div>
                     </TableCell>
                   </TableRow>
                 )) : (
                   <TableRow>
-                    <TableCell colSpan={5} className="py-20 text-center text-slate-500 font-bold uppercase tracking-widest">
+                    <TableCell colSpan={5} className="py-20 text-center text-slate-500 font-bold uppercase tracking-wider">
                       <Users className="h-10 w-10 text-slate-200 mx-auto mb-4" />
                       No customers found
                     </TableCell>
@@ -351,24 +348,25 @@ export default function CustomersPage() {
 
       {/* Pagination bar - Approved Lighter Style */}
       <div className="flex items-center justify-between px-2 pt-2">
-        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">
+        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
           Showing {totalItems > 0 ? startIndex + 1 : 0} — {endIndex} of {totalItems}
         </p>
         <div className="flex items-center gap-1.5">
-          <button 
+          <IconButton
+            icon={ChevronLeft}
+            label="Previous page"
+            variant="outline"
+            size="md"
             disabled={currentPage === 1}
             onClick={() => setCurrentPage(currentPage - 1)}
-            className="h-9 w-9 flex items-center justify-center border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-400 disabled:opacity-30 transition-all"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
+          />
           
           {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
             <button
                 key={page}
                 onClick={() => setCurrentPage(page)}
                 className={cn(
-                    "h-9 w-9 text-[11px] font-black rounded-md transition-all",
+                    "h-9 w-9 text-[11px] font-bold rounded-md transition-all",
                     currentPage === page 
                     ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700" 
                     : "text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -378,13 +376,14 @@ export default function CustomersPage() {
             </button>
           ))}
 
-          <button 
+          <IconButton
+            icon={ChevronRight}
+            label="Next page"
+            variant="outline"
+            size="md"
             disabled={currentPage === totalPages || totalPages === 0}
             onClick={() => setCurrentPage(currentPage + 1)}
-            className="h-9 w-9 flex items-center justify-center border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-400 disabled:opacity-30 transition-all"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
+          />
         </div>
       </div>
 
@@ -398,42 +397,39 @@ export default function CustomersPage() {
         <form onSubmit={handleSaveCustomer} className="space-y-5 pt-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Full Name</label>
-              <input 
+              <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Full Name</label>
+              <Input
                 required
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500/50 transition-all"
                 placeholder="Ex: Alice Johnson"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Email Address</label>
-              <input 
+              <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Email Address</label>
+              <Input
                 required
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({...formData, email: e.target.value})}
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md text-sm font-bold focus:outline-none"
                 placeholder="alice@example.com"
               />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Phone</label>
-              <input 
+              <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Phone</label>
+              <Input
                 required
                 type="text"
                 value={formData.phone}
                 onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md text-sm font-bold focus:outline-none"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Amount</label>
-              <input 
+              <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Amount</label>
+              <Input
                 required
                 type="text"
                 value={formData.amount}
@@ -442,13 +438,12 @@ export default function CustomersPage() {
                     if (val) val = Number(val).toLocaleString();
                     setFormData({...formData, amount: val ? `$${val}` : ''})
                 }}
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-bold focus:outline-none"
                 placeholder="$0,000"
               />
             </div>
           </div>
           <div className="space-y-1.5">
-            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Status</label>
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Status</label>
             <Select 
               value={formData.status}
               onChange={(val) => setFormData({...formData, status: val})}
@@ -461,18 +456,19 @@ export default function CustomersPage() {
             />
           </div>
           <div className="flex justify-end gap-3 pt-6 border-t border-slate-100 dark:border-slate-800 mt-6">
-            <button 
+            <Button
               type="button"
+              variant="ghost"
+              color="slate"
               onClick={() => setIsModalOpen(false)}
-              className="px-5 py-2.5 text-sm font-bold text-slate-400 hover:text-slate-600 transition-colors"
             >
               Cancel
-            </button>
+            </Button>
             <Button 
               type="submit"
               variant="solid"
               color="teal"
-              className="px-8 py-2.5 font-black uppercase tracking-widest"
+              className="px-8 py-2.5"
             >
               {editingCustomer ? 'Save Changes' : 'Create Customer'}
             </Button>
@@ -499,18 +495,23 @@ export default function CustomersPage() {
           </div>
           
           <div className="flex justify-end gap-3 pt-4">
-            <button 
+            <Button
+              type="button"
+              variant="ghost"
+              color="slate"
+              size="sm"
               onClick={() => setIsDeleteModalOpen(false)}
-              className="px-5 py-2 text-sm font-bold text-slate-500"
             >
               Cancel
-            </button>
-            <button 
+            </Button>
+            <Button
+              type="button"
+              color="rose"
+              size="sm"
               onClick={confirmDelete}
-              className="px-6 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-md text-[12px] font-black uppercase tracking-widest shadow-lg shadow-rose-500/20 transition-all"
             >
               Delete
-            </button>
+            </Button>
           </div>
         </div>
       </Modal>

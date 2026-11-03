@@ -28,14 +28,15 @@ export default function Button({
 }: ButtonProps) {
   
   const isIconOnly = !children && Icon;
-  const baseStyles = "inline-flex items-center justify-center gap-2 rounded-none font-bold transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer";
+  // One button language everywhere: sentence case, semibold, 4px radius.
+  const baseStyles = "inline-flex items-center justify-center gap-2 rounded font-semibold transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer";
 
   const sizes = {
-    xs: isIconOnly ? "w-8 h-8 p-0" : "px-2.5 py-1.5 text-[10px] uppercase tracking-wider",
-    sm: isIconOnly ? "w-9 h-9 p-0" : "px-4 py-2 text-xs uppercase tracking-widest",
-    md: isIconOnly ? "w-10 h-10 p-0" : "px-6 py-2.5 text-sm",
-    lg: isIconOnly ? "w-12 h-12 p-0" : "px-8 py-3 text-sm font-bold uppercase tracking-widest",
-    xl: isIconOnly ? "w-14 h-14 p-0" : "px-10 py-4 text-base font-bold uppercase tracking-[0.2em] shadow-2xl",
+    xs: isIconOnly ? "w-8 h-8 p-0" : "px-2.5 py-1.5 text-xs",
+    sm: isIconOnly ? "w-9 h-9 p-0" : "px-4 py-2 text-sm",
+    md: isIconOnly ? "w-10 h-10 p-0" : "px-5 py-2.5 text-sm",
+    lg: isIconOnly ? "w-12 h-12 p-0" : "px-6 py-3 text-sm",
+    xl: isIconOnly ? "w-14 h-14 p-0" : "px-8 py-3.5 text-base",
   };
 
   const variants = {

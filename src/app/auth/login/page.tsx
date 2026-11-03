@@ -17,6 +17,7 @@ import { premiumVariants } from '@/lib/animations';
 import Logo from '@/components/Logo';
 import { useAuth } from '@/components/AuthProvider';
 import Button from '@/components/ui/Button';
+import Input from '@/components/ui/Input';
 import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
@@ -44,14 +45,13 @@ export default function LoginPage() {
   return (
     <div className="min-h-[calc(100vh-40px)] flex items-center justify-center p-4">
       <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
+        initial={{ scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         className="w-full max-w-5xl bg-white dark:bg-[#32363b] rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col md:flex-row"
       >
         {/* Left Side: Brand/Premium Showcase */}
         <div className="md:w-5/12 bg-[#1a1d21] p-8 md:p-12 text-white flex flex-col justify-between relative overflow-hidden hidden md:flex">
           {/* Background Decorative Elements */}
-          <div className="absolute top-0 left-0 w-full h-full bg-[url('/brain/a61c9979-95f1-47dc-bea1-3cf4141ae01f/_1773418700573.png')] bg-cover bg-center opacity-20" />
           <div className="absolute top-0 left-0 w-full h-full bg-linear-to-br from-teal-500/20 via-transparent to-slate-900/50 pointer-events-none" />
 
           <div className="relative z-10">
@@ -59,16 +59,16 @@ export default function LoginPage() {
               <Logo brandName="Zenith" className="text-white" />
             </div>
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-4xl font-extrabold leading-[1.1] mb-6 tracking-tight text-white"
+              className="text-4xl font-bold leading-[1.1] mb-6 tracking-tight text-white"
             >
                Modern SaaS <br />
                <span className="text-teal-400">Intelligence.</span>
             </motion.h2>
             <motion.p 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               className="text-slate-300 text-base leading-relaxed max-w-sm"
@@ -86,8 +86,8 @@ export default function LoginPage() {
               className="bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10 shadow-2xl"
             >
                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Total Revenue</span>
-                  <span className="text-[10px] font-bold text-teal-400 bg-teal-400/10 px-2 py-0.5 rounded">+12.5%</span>
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Revenue</span>
+                  <span className="text-[11px] font-bold text-teal-400 bg-teal-400/10 px-2 py-0.5 rounded">+12.5%</span>
                </div>
                <div className="text-2xl font-bold">$128,430</div>
                <div className="mt-3 h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
@@ -111,7 +111,7 @@ export default function LoginPage() {
                     <Zap className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">System Health</div>
+                    <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-none mb-1">System Health</div>
                     <div className="text-sm font-bold">Optimized</div>
                   </div>
                </div>
@@ -122,7 +122,7 @@ export default function LoginPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="relative z-10 text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold"
+            className="relative z-10 text-[11px] text-slate-500 uppercase tracking-wider font-bold"
           >
             © 2026 Zenith / Advanced Engineering
           </motion.div>
@@ -148,36 +148,30 @@ export default function LoginPage() {
                 </div>
               )}
               <div className="space-y-2">
-                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Email Address</label>
-                <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                    <input 
-                        type="email" 
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="admin@zenith.com"
-                        className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900 dark:text-white"
-                    />
-                </div>
+                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Email Address</label>
+                <Input
+                    icon={Mail}
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="admin@zenith.com"
+                />
               </div>
 
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Password</label>
-                    <Link href="#" className="text-[10px] font-bold text-teal-600 hover:underline uppercase tracking-widest">Forgot Password?</Link>
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Password</label>
+                    <Link href="#" className="text-[11px] font-bold text-teal-600 hover:underline uppercase tracking-wider">Forgot Password?</Link>
                 </div>
-                <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                    <input 
-                        type="password" 
-                        required
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••"
-                        className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900 dark:text-white"
-                    />
-                </div>
+                <Input
+                    icon={Lock}
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                />
               </div>
 
               <div className="flex items-center gap-2">
@@ -192,14 +186,14 @@ export default function LoginPage() {
                 size="lg"
                 className="mt-2"
               >
-                {loading ? "AUTHENTICATING..." : "SIGN IN"}
+                {loading ? "Authenticating..." : "Sign in"}
               </Button>
 
               <div className="relative flex items-center justify-center py-4">
                 <div className="absolute inset-0 flex items-center">
                     <div className="w-full border-t border-slate-100 dark:border-slate-800"></div>
                 </div>
-                <span className="relative px-4 bg-white dark:bg-[#32363b] text-[10px] font-bold text-slate-400 uppercase tracking-widest">OR CONTINUE WITH</span>
+                <span className="relative px-4 bg-white dark:bg-[#32363b] text-[11px] font-bold text-slate-400 uppercase tracking-wider">Or continue with</span>
               </div>
 
               <div className="grid grid-cols-2 gap-4">

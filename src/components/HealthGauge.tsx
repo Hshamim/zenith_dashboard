@@ -45,7 +45,7 @@ export default function HealthGauge({
   if (variant === 'linear') {
     return (
       <div className={cn("flex flex-col gap-1.5 w-full max-w-[120px]", size === 'sm' ? 'max-w-[100px]' : '')}>
-        <div className="flex items-center justify-between text-[10px] uppercase font-black tracking-widest text-slate-400">
+        <div className="flex items-center justify-between text-[11px] uppercase font-bold tracking-wider text-slate-400">
           <span>{state === 'atRisk' ? 'At Risk' : state}</span>
           <span className={cn(state === 'critical' ? 'text-rose-500' : 'text-slate-600 dark:text-slate-300')}>{Math.round(score)}%</span>
         </div>
@@ -86,7 +86,7 @@ export default function HealthGauge({
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center z-20">
-          <span className={cn("font-black tracking-tighter", size === 'xs' ? 'text-[8px]' : size === 'sm' ? 'text-[9px]' : 'text-[11px]', colorMap[state])}>
+          <span className={cn("font-bold tracking-tight", size === 'xs' ? 'text-[11px]' : size === 'sm' ? 'text-[11px]' : 'text-[11px]', colorMap[state])}>
             {Math.round(score)}
           </span>
         </div>
@@ -94,8 +94,8 @@ export default function HealthGauge({
       
       {showLabel && size !== 'xs' && (
         <div className="flex flex-col justify-center">
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 leading-none mb-1">Sentinel Score</p>
-          <p className={cn("text-xs font-black uppercase tracking-widest", state === 'critical' ? 'text-rose-500' : 'text-slate-600 dark:text-slate-300')}>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 leading-none mb-1">Sentinel Score</p>
+          <p className={cn("text-xs font-bold uppercase tracking-wider", state === 'critical' ? 'text-rose-500' : 'text-slate-600 dark:text-slate-300')}>
             {state === 'atRisk' ? 'At Risk' : state}
           </p>
         </div>

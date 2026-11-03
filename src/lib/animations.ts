@@ -19,10 +19,10 @@ export const premiumVariants: { [key: string]: Variants | any } = {
 
   // Snappy "reveal" from bottom with custom Bezier easing
   fadeInUp: {
-    initial: { 
-      opacity: 0, 
-      y: 25, 
-      scale: 0.96 
+    initial: {
+      // No opacity: 0 — server-rendered content must stay visible before JS loads.
+      y: 25,
+      scale: 0.96
     },
     animate: {
       opacity: 1,

@@ -1,4 +1,4 @@
-import { PrismaClient, Role, Priority } from '../src/generated/zenith-prisma';
+import { PrismaClient, Role, Priority } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
@@ -56,6 +56,7 @@ async function main() {
       title: 'To Do',
       color: '#14b8a6',
       order: 0,
+      userId: admin.id,
     },
   });
 
@@ -64,6 +65,7 @@ async function main() {
       title: 'In Progress',
       color: '#3b82f6',
       order: 1,
+      userId: admin.id,
     },
   });
 
@@ -72,6 +74,7 @@ async function main() {
       title: 'Review',
       color: '#8b5cf6',
       order: 2,
+      userId: admin.id,
     },
   });
 
@@ -84,6 +87,7 @@ async function main() {
       description: 'Ensure system appearance matches user preference on load.',
       priority: Priority.High,
       columnId: col1.id,
+      userId: admin.id,
       assigneeId: admin.id,
       tags: 'UI,Next.js',
     },
@@ -95,6 +99,7 @@ async function main() {
       description: 'Optimize framer-motion reorder listener.',
       priority: Priority.Medium,
       columnId: col2.id,
+      userId: admin.id,
       assigneeId: manager.id,
       tags: 'Bug,UX',
     },

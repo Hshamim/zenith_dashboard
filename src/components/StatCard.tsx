@@ -40,7 +40,7 @@ export default function StatCard({ title, value, trend, isPositive, icon: Icon }
       </div>
       
       <div>
-        <h3 className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1">{title}</h3>
+        <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">{title}</h3>
         <p className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">{value}</p>
       </div>
       

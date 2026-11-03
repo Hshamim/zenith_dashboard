@@ -46,11 +46,11 @@ export default function ZenithSimulator({
             <RefreshCcw className="h-5 w-5 animate-spin-slow" />
           </div>
           <div>
-            <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">Scenario Laboratory</h3>
-            <p className="text-[10px] text-slate-500 dark:text-slate-500 uppercase font-bold tracking-widest mt-0.5">Zenith growth modeler (BETA)</p>
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">Scenario Laboratory</h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-500 uppercase font-bold tracking-wider mt-0.5">Zenith growth modeler (BETA)</p>
           </div>
         </div>
-        <Button variant="ghost" size="xs" color="slate" onClick={onReset} className="text-[9px] font-black uppercase tracking-widest px-2">
+        <Button variant="ghost" size="xs" color="slate" onClick={onReset} className="px-2">
           Reset parameters
         </Button>
       </div>
@@ -59,11 +59,11 @@ export default function ZenithSimulator({
         {/* Marketing Spend Slider */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <label className="flex items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">
+            <label className="flex items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
               <Target className="h-3.5 w-3.5 text-indigo-400" />
               Marketing Spend
             </label>
-            <span className="text-xs font-black text-indigo-600 dark:text-indigo-400">+{marketingSpend}%</span>
+            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">+{marketingSpend}%</span>
           </div>
           <input 
             type="range" 
@@ -78,11 +78,11 @@ export default function ZenithSimulator({
         {/* Retention Focus Slider */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <label className="flex items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">
+            <label className="flex items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
               <Users className="h-3.5 w-3.5 text-teal-400" />
               Retention Focus
             </label>
-            <span className="text-xs font-black text-teal-600 dark:text-teal-400">+{retentionRate}%</span>
+            <span className="text-xs font-bold text-teal-600 dark:text-teal-400">+{retentionRate}%</span>
           </div>
           <input 
             type="range" 
@@ -97,11 +97,11 @@ export default function ZenithSimulator({
         {/* Upsell Velocity Slider */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <label className="flex items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">
+            <label className="flex items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
               <TrendingUp className="h-3.5 w-3.5 text-teal-400" />
               Upsell Velocity
             </label>
-            <span className="text-xs font-black text-teal-600 dark:text-teal-400">+{upsellVelocity}%</span>
+            <span className="text-xs font-bold text-teal-600 dark:text-teal-400">+{upsellVelocity}%</span>
           </div>
           <input 
             type="range" 
@@ -128,8 +128,8 @@ export default function ZenithSimulator({
             <Zap className="h-6 w-6" />
           </div>
           <div>
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-0.5">Projected revenue lift</p>
-            <h4 className="text-2xl font-black text-slate-900 dark:text-white leading-none">
+            <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-0.5">Projected revenue lift</p>
+            <h4 className="text-2xl font-bold text-slate-900 dark:text-white leading-none">
               +${revenueImpact.toLocaleString()}<span className="text-sm font-bold text-slate-400 ml-1">/mo</span>
             </h4>
           </div>
@@ -137,8 +137,8 @@ export default function ZenithSimulator({
         
         <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/50 flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <p className="text-[11px] font-bold text-teal-500 uppercase tracking-widest">{simulatedGrowth.toFixed(1)}%</p>
-            <p className="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">New growth rate</p>
+            <p className="text-[11px] font-bold text-teal-500 uppercase tracking-wider">{simulatedGrowth.toFixed(1)}%</p>
+            <p className="text-[11px] text-slate-400 font-bold uppercase tracking-tight">New growth rate</p>
           </div>
           <Button size="xs" variant="soft" color="teal" className="gap-1 px-3">
             Commit Strategy <ArrowRight className="h-3 w-3" />

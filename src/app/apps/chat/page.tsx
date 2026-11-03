@@ -25,6 +25,8 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
+import Input, { Textarea } from '@/components/ui/Input';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface ChatFile {
@@ -157,7 +159,14 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="h-[calc(100vh-140px)] flex bg-slate-50 dark:bg-[#1a1d21]/50 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden relative">
+    <div className="w-full h-[calc(100vh-150px)] min-h-[620px] flex flex-col">
+      <PageHeader
+        title="Chat"
+        subtitle="Message teammates and customers in real time."
+        breadcrumbs={["Zenith", "Apps", "Chat"]}
+        className="mb-6"
+      />
+    <div className="flex-1 min-h-0 flex bg-slate-50 dark:bg-[#1a1d21]/50 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden relative">
       <AnimatePresence>
         {isMobileSidebarOpen && (
           <>
@@ -176,21 +185,16 @@ export default function ChatPage() {
             >
               <div className="p-6 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center justify-between mb-6">
-                   <h2 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-widest">Messages</h2>
-                   <button onClick={() => setIsMobileSidebarOpen(false)} className="p-2 text-slate-400">
-                      <X className="h-5 w-5" />
-                   </button>
+                   <h2 className="text-xl font-bold text-slate-900 dark:text-white">Messages</h2>
+                   <IconButton icon={X} label="Close contacts" size="md" onClick={() => setIsMobileSidebarOpen(false)} />
                 </div>
-                <div className="relative">
-                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                   <input 
-                     type="text" 
-                     placeholder="Search contacts..." 
-                     value={searchTerm}
-                     onChange={(e) => setSearchTerm(e.target.value)}
-                     className="w-full bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg py-2 pl-10 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500"
-                   />
-                </div>
+                <Input
+                  icon={Search}
+                  type="text"
+                  placeholder="Search contacts..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
               </div>
 
               <div className="flex-1 overflow-y-auto custom-scrollbar">
@@ -214,7 +218,7 @@ export default function ChatPage() {
                       {contact.avatar}
                     </div>
                     <div className="flex-1 min-w-0">
-                       <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate uppercase tracking-tight">{contact.name}</h4>
+                       <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate tracking-tight">{contact.name}</h4>
                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{contact.lastMessage}</p>
                     </div>
                   </div>
@@ -232,36 +236,31 @@ export default function ChatPage() {
       )}>
         <div className="p-6 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center justify-between mb-6">
-             <h2 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-widest">Messages</h2>
+             <h2 className="text-xl font-bold text-slate-900 dark:text-white">Messages</h2>
              <div className="flex gap-1">
-                <Button 
-                    variant="ghost" 
-                    color={isSettingsOpen ? "teal" : "slate"} 
-                    size="xs" 
-                    icon={Settings} 
-                    className={cn("p-1.5", isSettingsOpen && "bg-teal-500/10")} 
+                <IconButton
+                    icon={Settings}
+                    label="Settings"
+                    color={isSettingsOpen ? "teal" : "slate"}
+                    active={isSettingsOpen}
                     onClick={() => setIsSettingsOpen(true)}
                 />
-                <Button 
-                    variant="solid" 
-                    color="teal" 
-                    size="xs" 
-                    icon={Plus} 
-                    className="p-1.5" 
+                <IconButton
+                    icon={Plus}
+                    label="New conversation"
+                    variant="solid"
+                    color="teal"
                     onClick={() => setIsNewChatOpen(true)}
                 />
              </div>
           </div>
-          <div className="relative">
-             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-             <input 
-               type="text" 
-               placeholder="Search contacts..." 
-               value={searchTerm}
-               onChange={(e) => setSearchTerm(e.target.value)}
-               className="w-full bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg py-2 pl-10 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500"
-             />
-          </div>
+          <Input
+            icon={Search}
+            type="text"
+            placeholder="Search contacts..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
         </div>
 
         <div className="flex-1 overflow-y-auto custom-scrollbar">
@@ -291,13 +290,13 @@ export default function ChatPage() {
               </div>
               <div className="flex-1 min-w-0">
                  <div className="flex justify-between items-center mb-1">
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate uppercase tracking-tight">{contact.name}</h4>
-                    <span className="text-[10px] text-slate-400 font-bold">{contact.time}</span>
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate tracking-tight">{contact.name}</h4>
+                    <span className="text-[11px] text-slate-400 font-bold">{contact.time}</span>
                  </div>
                  <div className="flex items-center justify-between">
                     <p className="text-xs text-slate-500 dark:text-slate-400 truncate pr-2">{contact.lastMessage}</p>
                     {contact.unread > 0 && (
-                      <span className="h-4 w-4 bg-teal-600 text-[9px] font-bold text-white flex items-center justify-center rounded-full">
+                      <span className="h-4 w-4 bg-teal-600 text-[11px] font-bold text-white flex items-center justify-center rounded-full">
                         {contact.unread}
                       </span>
                     )}
@@ -319,51 +318,53 @@ export default function ChatPage() {
                {/* Chat Top Bar */}
                <header className="h-[70px] bg-white/70 dark:bg-[#22262b]/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 md:px-6 flex items-center justify-between sticky top-0 z-10 shrink-0">
                   <div className="flex items-center gap-4">
-                     <button 
+                     <IconButton
+                       icon={ChevronLeft}
+                       label="Back to contacts"
+                       size="md"
                        onClick={() => setMobileView('contacts')}
-                       className="lg:hidden p-2 -ml-2 text-slate-400 hover:text-teal-500 transition-colors"
-                     >
-                        <ChevronLeft className="h-6 w-6" />
-                     </button>
-                     <button 
+                       className="lg:hidden -ml-2"
+                     />
+                     <IconButton
+                       icon={Menu}
+                       label="Open contacts"
+                       size="md"
                        onClick={() => setIsMobileSidebarOpen(true)}
-                       className="lg:hidden p-2 text-slate-400 hover:text-teal-500 transition-colors"
-                     >
-                        <Menu className="h-5 w-5" />
-                     </button>
+                       className="lg:hidden"
+                     />
                      <div className="relative">
                        <div className="h-10 w-10 rounded-full bg-teal-600/10 flex items-center justify-center text-teal-600 font-bold">
                           {selectedContact.avatar}
                        </div>
                      </div>
                      <div>
-                       <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">{selectedContact.name}</h3>
+                       <h3 className="text-sm font-bold text-slate-900 dark:text-white">{selectedContact.name}</h3>
                        <div className="flex items-center gap-1.5 mt-0.5">
                           <Circle className={cn("h-1.5 w-1.5 fill-current", selectedContact.status === 'online' ? "text-teal-500" : "text-slate-400")} />
-                          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.1em]">{selectedContact.status}</span>
+                          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{selectedContact.status}</span>
                        </div>
                      </div>
                   </div>
                   <div className="flex items-center gap-1">
-                     <Button variant="ghost" color="slate" size="xs" icon={Phone} className="p-2" />
-                     <Button variant="ghost" color="slate" size="xs" icon={Video} className="p-2" />
-                     <Button 
-                        variant="ghost" 
-                        color={isInfoOpen ? "teal" : "slate"} 
-                        size="xs" 
-                        icon={Info} 
-                        className={cn("p-2 transition-all rounded-lg", isInfoOpen && "bg-teal-500/10 text-teal-600")} 
-                        onClick={() => setIsInfoOpen(!isInfoOpen)} 
+                     <IconButton icon={Phone} label="Voice call" size="md" />
+                     <IconButton icon={Video} label="Video call" size="md" />
+                     <IconButton
+                        icon={Info}
+                        label="Contact info"
+                        size="md"
+                        color={isInfoOpen ? "teal" : "slate"}
+                        active={isInfoOpen}
+                        onClick={() => setIsInfoOpen(!isInfoOpen)}
                      />
                      <div className="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-2" />
-                     <Button variant="ghost" color="slate" size="xs" icon={MoreVertical} className="p-2" />
+                     <IconButton icon={MoreVertical} label="More options" size="md" />
                   </div>
                </header>
 
                {/* Messages Thread */}
                <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 custom-scrollbar bg-slate-50/50 dark:bg-transparent">
                  <div className="flex justify-center mb-8">
-                   <span className="px-3 py-1 bg-slate-200/50 dark:bg-slate-800/50 rounded-full text-[10px] font-black text-slate-400 uppercase tracking-widest">October 24, 2026</span>
+                   <span className="px-3 py-1 bg-slate-200/50 dark:bg-slate-800/50 rounded-full text-[11px] font-bold text-slate-400 uppercase tracking-wider">Today</span>
                  </div>
                  
                  {messages.map((msg) => (
@@ -395,17 +396,16 @@ export default function ChatPage() {
                            </div>
                            <div className="flex-1 min-w-0">
                               <p className="text-xs font-bold truncate">{msg.file?.name}</p>
-                              <p className={cn("text-[10px] uppercase font-bold opacity-60", msg.isMe ? "text-white/80" : "text-slate-400")}>{msg.file?.size}</p>
+                              <p className={cn("text-[11px] uppercase font-bold opacity-60", msg.isMe ? "text-white/80" : "text-slate-400")}>{msg.file?.size}</p>
                            </div>
-                           <Button 
-                             variant="ghost" 
-                             color={msg.isMe ? "white" : "teal"} 
-                             size="xs" 
-                             className="p-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                           <IconButton
+                             icon={Download}
+                             label="Download file"
+                             size="xs"
+                             color={msg.isMe ? "white" : "teal"}
+                             className="opacity-0 group-hover:opacity-100 transition-opacity"
                              onClick={() => msg.file && alert(`Downloading ${msg.file.name}...`)}
-                           >
-                              <Download className="h-3 w-3" />
-                           </Button>
+                           />
                          </div>
                        )}
                        
@@ -414,11 +414,11 @@ export default function ChatPage() {
                          "absolute top-0 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap",
                          msg.isMe ? "right-full mr-2" : "left-full ml-2"
                        )}>
-                         <Button variant="ghost" color="slate" size="xs" icon={Smile} className="scale-75 text-slate-400" />
+                         <IconButton icon={Smile} label="Add reaction" size="xs" />
                        </div>
                      </div>
                      <div className="flex items-center gap-1.5 mt-2">
-                        <span className="text-[9px] font-bold text-slate-400 uppercase">{msg.time}</span>
+                        <span className="text-[11px] font-bold text-slate-400 uppercase">{msg.time}</span>
                         {msg.isMe && <CheckCheck className="h-3 w-3 text-teal-500" />}
                      </div>
                    </div>
@@ -431,13 +431,11 @@ export default function ChatPage() {
                   <form onSubmit={handleSendMessage} className="flex items-end gap-4 relative">
                      <div className="flex items-center gap-1 mb-1">
                        <div className="relative">
-                          <Button 
-                            type="button" 
-                            variant="ghost" 
-                            color={isAttachmentOpen ? "teal" : "slate"} 
-                            size="xs" 
-                            icon={Plus} 
-                            className={cn("p-2", isAttachmentOpen && "bg-teal-500/10")} 
+                          <IconButton
+                            icon={Plus}
+                            label="More actions"
+                            color={isAttachmentOpen ? "teal" : "slate"}
+                            active={isAttachmentOpen}
                             onClick={() => setIsAttachmentOpen(!isAttachmentOpen)}
                           />
                           <AnimatePresence>
@@ -446,7 +444,7 @@ export default function ChatPage() {
                                 initial={{ opacity: 0, y: 10, scale: 0.95 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                                className="absolute bottom-full mb-4 left-0 p-2 bg-white dark:bg-[#2a2e33] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 z-50 flex flex-col w-48 overflow-hidden"
+                                className="absolute bottom-full mb-4 left-0 p-2 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 z-50 flex flex-col w-48 overflow-hidden"
                               >
                                 {[
                                   { icon: Paperclip, label: 'Upload File', color: 'text-blue-500', onClick: triggerFileUpload },
@@ -468,13 +466,11 @@ export default function ChatPage() {
                           </AnimatePresence>
                        </div>
                        <div className="relative">
-                          <Button 
-                            type="button" 
-                            variant="ghost" 
-                            color={isEmojiOpen ? "teal" : "slate"} 
-                            size="xs" 
-                            icon={Smile} 
-                            className={cn("p-2", isEmojiOpen && "bg-teal-500/10")} 
+                          <IconButton
+                            icon={Smile}
+                            label="Emoji"
+                            color={isEmojiOpen ? "teal" : "slate"}
+                            active={isEmojiOpen}
                             onClick={() => setIsEmojiOpen(!isEmojiOpen)}
                           />
                           
@@ -484,7 +480,7 @@ export default function ChatPage() {
                                 initial={{ opacity: 0, y: 10, scale: 0.95 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                                className="absolute bottom-full mb-4 left-0 p-3 bg-white dark:bg-[#2a2e33] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 z-50 grid grid-cols-6 gap-2 w-max"
+                                className="absolute bottom-full mb-4 left-0 p-3 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 z-50 grid grid-cols-6 gap-2 w-max"
                               >
                                 {['😊', '😂', '🔥', '🚀', '✨', '👍', '🙏', '❤️', '✅', '👋', '🎉', '💡'].map(emoji => (
                                   <button
@@ -505,7 +501,7 @@ export default function ChatPage() {
                        </div>
                      </div>
                      <div className="flex-1 relative">
-                        <textarea 
+                        <Textarea
                            value={newMessage}
                            onChange={(e) => setNewMessage(e.target.value)}
                            onKeyDown={(e) => {
@@ -515,7 +511,7 @@ export default function ChatPage() {
                              }
                            }}
                            placeholder="Type a message..."
-                           className="w-full bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl py-3 px-4 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500 resize-none max-h-32 text-slate-900 dark:text-white"
+                           className="resize-none max-h-32"
                            rows={1}
                         />
                      </div>
@@ -526,22 +522,20 @@ export default function ChatPage() {
                           onChange={handleFileUpload} 
                           className="hidden" 
                         />
-                        <Button 
-                          type="button" 
-                          variant="ghost" 
-                          color="slate" 
-                          size="xs" 
-                          icon={Paperclip} 
-                          className="p-2" 
+                        <IconButton
+                          icon={Paperclip}
+                          label="Attach file"
                           onClick={triggerFileUpload}
                         />
-                        <button 
+                        <IconButton
                           type="submit"
-                          className="h-10 w-10 bg-teal-600 text-white rounded-xl flex items-center justify-center shadow-lg shadow-teal-500/20 hover:bg-teal-700 transition-all active:scale-95 disabled:opacity-50 disabled:grayscale"
+                          icon={Send}
+                          label="Send message"
+                          size="lg"
+                          variant="solid"
+                          color="teal"
                           disabled={!newMessage.trim()}
-                        >
-                           <Send className="h-4 w-4" />
-                        </button>
+                        />
                      </div>
                   </form>
                </div>
@@ -558,25 +552,23 @@ export default function ChatPage() {
                    className="w-80 h-full bg-white dark:bg-[#22262b] border-l border-slate-200 dark:border-slate-800 flex flex-col shadow-2xl relative z-20 shrink-0"
                  >
                    <div className="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-800/20 shrink-0">
-                     <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Contact Info</h3>
-                     <button onClick={() => setIsInfoOpen(false)} className="p-2 text-slate-400 hover:text-teal-500 transition-colors">
-                       <X className="h-5 w-5" />
-                     </button>
+                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">Contact Info</h3>
+                     <IconButton icon={X} label="Close contact info" size="md" onClick={() => setIsInfoOpen(false)} />
                    </div>
                    
                    <div className="flex-1 overflow-y-auto p-8 flex flex-col items-center text-center custom-scrollbar">
                      <div className="h-24 w-24 rounded-full bg-teal-600/10 flex items-center justify-center text-teal-600 font-bold text-2xl mb-6 ring-4 ring-teal-500/5 shadow-sm">
                        {selectedContact.avatar}
                      </div>
-                     <h2 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight mb-2">{selectedContact.name}</h2>
+                     <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-2">{selectedContact.name}</h2>
                      <div className="flex items-center gap-2 mb-8">
                         <Circle className={cn("h-2 w-2 fill-current", selectedContact.status === 'online' ? "text-teal-500 animate-pulse" : "text-slate-400")} />
-                        <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">{selectedContact.status}</span>
+                        <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{selectedContact.status}</span>
                      </div>
                      
                      <div className="w-full space-y-6 text-left">
                         <div>
-                          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">About</label>
+                          <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">About</label>
                           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                             Professional Product Architect & UI Specialist. Contributing to next-gen communication protocols.
                           </p>
@@ -584,20 +576,20 @@ export default function ChatPage() {
                         
                         <div className="grid grid-cols-2 gap-3">
                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1 opacity-60">Shared Files</span>
-                             <span className="text-lg font-black text-slate-900 dark:text-white">124</span>
+                             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1 opacity-60">Shared Files</span>
+                             <span className="text-lg font-bold text-slate-900 dark:text-white">124</span>
                            </div>
                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1 opacity-60">Groups</span>
-                             <span className="text-lg font-black text-slate-900 dark:text-white">3</span>
+                             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1 opacity-60">Groups</span>
+                             <span className="text-lg font-bold text-slate-900 dark:text-white">3</span>
                            </div>
                         </div>
 
                         <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-                           <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-3">Settings</label>
+                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-3">Settings</label>
                            <div className="space-y-2">
-                              <Button variant="ghost" color="slate" size="xs" className="w-full justify-start font-bold">Mute Notifications</Button>
-                              <Button variant="ghost" color="slate" size="xs" className="w-full justify-start font-bold text-rose-500 hover:text-rose-600 hover:bg-rose-500/5">Block Contact</Button>
+                              <Button variant="ghost" color="slate" size="xs" className="w-full justify-start">Mute Notifications</Button>
+                              <Button variant="ghost" color="rose" size="xs" className="w-full justify-start">Block Contact</Button>
                            </div>
                         </div>
                      </div>
@@ -611,7 +603,7 @@ export default function ChatPage() {
              <div className="h-24 w-24 bg-slate-200 dark:bg-slate-800 rounded-full flex items-center justify-center mb-6">
                 <Send className="h-10 w-10 text-slate-400" />
              </div>
-             <h2 className="text-xl font-black text-slate-500 uppercase tracking-widest">Select a conversation</h2>
+             <h2 className="text-xl font-bold text-slate-500">Select a conversation</h2>
              <p className="text-sm mt-2 text-slate-400 max-w-xs">Start a real-time communication stream with your network.</p>
           </div>
         )}
@@ -630,14 +622,12 @@ export default function ChatPage() {
               className="fixed inset-y-0 right-0 w-80 bg-white dark:bg-[#22262b] border-l border-slate-200 dark:border-slate-800 z-80 flex flex-col shadow-2xl"
             >
               <div className="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">App Settings</h3>
-                <button onClick={() => setIsSettingsOpen(false)} className="p-2 text-slate-400 hover:text-teal-500 transition-colors">
-                  <X className="h-5 w-5" />
-                </button>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">App Settings</h3>
+                <IconButton icon={X} label="Close settings" size="md" onClick={() => setIsSettingsOpen(false)} />
               </div>
               <div className="p-8 space-y-8 overflow-y-auto custom-scrollbar">
                 <div className="space-y-4">
-                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Appearance</label>
+                   <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Appearance</label>
                    <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
                       <span className="text-sm font-bold text-slate-900 dark:text-white">Professional Dark Mode</span>
                       <div 
@@ -656,7 +646,7 @@ export default function ChatPage() {
                    </div>
                 </div>
                 <div className="space-y-4">
-                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Notifications</label>
+                   <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Notifications</label>
                    <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
                       <span className="text-sm font-bold text-slate-900 dark:text-white">Desktop Alerts</span>
                       <div className="h-6 w-11 bg-teal-500 rounded-full relative p-1 cursor-pointer">
@@ -665,10 +655,10 @@ export default function ChatPage() {
                    </div>
                 </div>
                 <div className="space-y-4">
-                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Security</label>
+                   <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Security</label>
                    <div className="space-y-2">
-                     <Button variant="ghost" color="slate" size="xs" className="w-full justify-start font-bold">End-to-End Encryption</Button>
-                     <Button variant="ghost" color="slate" size="xs" className="w-full justify-start font-bold">Privacy Controls</Button>
+                     <Button variant="ghost" color="slate" size="xs" className="w-full justify-start">End-to-End Encryption</Button>
+                     <Button variant="ghost" color="slate" size="xs" className="w-full justify-start">Privacy Controls</Button>
                    </div>
                 </div>
               </div>
@@ -693,18 +683,17 @@ export default function ChatPage() {
               className="relative w-full max-w-md bg-white dark:bg-[#22262b] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
             >
               <div className="p-8 border-b border-slate-100 dark:border-slate-800">
-                <h3 className="text-lg font-black text-slate-900 dark:text-white uppercase tracking-widest mb-2">New Conversation</h3>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">New Conversation</h3>
                 <p className="text-sm text-slate-500">Search for a member of your network to start chatting.</p>
               </div>
               <div className="p-8">
-                <div className="relative mb-6">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                  <input 
-                    type="text" 
-                    placeholder="Search by name or email..." 
-                    className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl py-4 pl-12 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-teal-500"
-                  />
-                </div>
+                <Input
+                  icon={Search}
+                  size="lg"
+                  type="text"
+                  placeholder="Search by name or email..."
+                  wrapperClassName="mb-6"
+                />
                 <div className="space-y-2">
                    {['Sarah Jenkins', 'John Doe', 'Michael Watts', 'Elena Soroka'].map(name => (
                      <button 
@@ -723,6 +712,7 @@ export default function ChatPage() {
           </div>
         )}
       </AnimatePresence>
+    </div>
     </div>
   );
 }

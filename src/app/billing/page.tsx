@@ -47,8 +47,7 @@ class BillingErrorBoundary extends React.Component<{ children: React.ReactNode }
           <p className="text-sm text-slate-500 max-w-xs mb-6">
             We encountered a technical issue loading your billing status.
           </p>
-          <Button onClick={() => window.location.reload()} variant="outline" color="slate">
-            <RefreshCcw className="h-4 w-4 mr-2" />
+          <Button onClick={() => window.location.reload()} variant="outline" color="slate" icon={RefreshCcw}>
             Reload Portal
           </Button>
         </div>
@@ -63,7 +62,7 @@ const PRO_FEATURES = [
   { icon: MessageSquare, label: "Email & Chat Modules", desc: "Enterprise communication suite" },
   { icon: Kanban, label: "Kanban Board", desc: "Full project management" },
   { icon: FolderOpen, label: "File Manager", desc: "Cloud storage & collaboration" },
-  { icon: Users, label: "Customer Management", desc: "Full CRM with neural leads" },
+  { icon: Users, label: "Customer Management", desc: "Full CRM with lead scoring" },
   { icon: Layout, label: "AI-Powered Suggestions", desc: "Smart workflow assistance" },
 ];
 
@@ -86,7 +85,7 @@ function PurchaseView({ onSuccess }: { onSuccess: () => Promise<void> }) {
       <div className="text-center mb-8">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-teal-500/10 border border-teal-500/20 rounded-full mb-4">
           <Crown className="h-3.5 w-3.5 text-teal-500" />
-          <span className="text-[11px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-widest">
+          <span className="text-[11px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">
             Zenith Premium
           </span>
         </div>
@@ -97,16 +96,16 @@ function PurchaseView({ onSuccess }: { onSuccess: () => Promise<void> }) {
       </div>
 
       {/* Plan Card */}
-      <div className="bg-white dark:bg-slate-900 rounded-none shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
         {/* Plan Header */}
-        <div className="bg-gradient-to-br from-teal-500 to-cyan-600 p-6 text-white">
+        <div className="bg-linear-to-br from-teal-600 to-teal-800 p-6 text-white">
           <div className="flex items-end justify-between">
             <div>
-              <div className="text-xs font-bold uppercase tracking-widest text-teal-100 mb-1">Pro Ultra Plan</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-teal-100 mb-1">Pro Ultra Plan</div>
               <div className="text-2xl font-bold">Everything Included</div>
             </div>
             <div className="text-right">
-              <span className="text-4xl font-black">$49</span>
+              <span className="text-4xl font-bold">$49</span>
               <span className="text-teal-200 text-sm ml-1">/mo</span>
             </div>
           </div>
@@ -114,11 +113,11 @@ function PurchaseView({ onSuccess }: { onSuccess: () => Promise<void> }) {
 
         {/* Features */}
         <div className="p-6">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">What you unlock</p>
+          <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-4">What you unlock</p>
           <div className="space-y-3 mb-6">
             {PRO_FEATURES.map((f) => (
               <div key={f.label} className="flex items-center gap-3">
-                <div className="p-1.5 bg-teal-500/10 rounded-none shrink-0">
+                <div className="p-1.5 bg-teal-500/10 rounded shrink-0">
                   <f.icon className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
                 </div>
                 <div>
@@ -143,9 +142,9 @@ function PurchaseView({ onSuccess }: { onSuccess: () => Promise<void> }) {
             <PayPalButton onSubscribe={onSuccess} />
           </PayPalScriptProvider>
 
-          <div className="flex items-center gap-2 mt-4 px-3 py-2.5 bg-slate-50 dark:bg-slate-950 rounded-none border border-slate-100 dark:border-slate-800">
+          <div className="flex items-center gap-2 mt-4 px-3 py-2.5 bg-slate-50 dark:bg-slate-950 rounded border border-slate-100 dark:border-slate-800">
             <Lock className="h-3.5 w-3.5 text-teal-500 shrink-0" />
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
               End-to-end encrypted · Secured by Zenith
             </p>
           </div>
@@ -171,24 +170,24 @@ function CurrentPlanView({ user, onReset }: { user: any; onReset: () => Promise<
       {/* Active Plan Card */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-br from-teal-500 to-cyan-600 p-8 text-white">
+        <div className="bg-linear-to-br from-teal-600 to-teal-800 p-8 text-white">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="bg-white/20 p-2.5 rounded-xl border border-white/30 backdrop-blur-md">
                 <ShieldCheck className="h-6 w-6 text-white" />
               </div>
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-teal-100">Active Subscription</div>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-teal-100">Active Subscription</div>
                 <div className="text-xl font-bold">Zenith Premium</div>
               </div>
             </div>
             <div className="text-right">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-teal-100 mb-0.5">Session ID</div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-teal-100 mb-0.5">Session ID</div>
               <div className="text-sm font-mono font-bold">#{sessionID}</div>
             </div>
           </div>
           <div>
-            <h2 className="text-3xl font-black tracking-tight mb-1">Pro Ultra Plan</h2>
+            <h2 className="text-3xl font-bold tracking-tight mb-1">Pro Ultra Plan</h2>
             <p className="text-teal-100 text-sm">All premium modules are active and available.</p>
           </div>
         </div>
@@ -201,10 +200,10 @@ function CurrentPlanView({ user, onReset }: { user: any; onReset: () => Promise<
             { icon: Lock, label: "Security", value: "SHA-512 Pro", color: "slate" },
           ].map((s) => (
             <div key={s.label} className="p-5">
-              <div className={`p-1.5 w-fit mb-2 rounded-none bg-${s.color === 'teal' ? 'teal' : 'slate'}-500/10`}>
+              <div className={`p-1.5 w-fit mb-2 rounded bg-${s.color === 'teal' ? 'teal' : 'slate'}-500/10`}>
                 <s.icon className={`h-4 w-4 text-${s.color === 'teal' ? 'teal' : 'slate'}-500`} />
               </div>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">{s.label}</p>
+              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{s.label}</p>
               <p className="text-sm font-bold text-slate-900 dark:text-white">{s.value}</p>
             </div>
           ))}
@@ -212,10 +211,10 @@ function CurrentPlanView({ user, onReset }: { user: any; onReset: () => Promise<
 
         {/* Included Features */}
         <div className="p-6">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Included in your plan</p>
+          <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-4">Included in your plan</p>
           <div className="grid grid-cols-2 gap-2 mb-6">
             {PRO_FEATURES.map((f) => (
-              <div key={f.label} className="flex items-center gap-2 py-2 px-3 bg-teal-500/5 rounded-none border border-teal-500/10">
+              <div key={f.label} className="flex items-center gap-2 py-2 px-3 bg-teal-500/5 rounded border border-teal-500/10">
                 <f.icon className="h-3.5 w-3.5 text-teal-500 shrink-0" />
                 <span className="text-xs font-medium text-slate-700 dark:text-slate-300">{f.label}</span>
               </div>
@@ -230,7 +229,7 @@ function CurrentPlanView({ user, onReset }: { user: any; onReset: () => Promise<
               fullWidth
               onClick={() => router.push('/')}
               icon={ArrowRight}
-              className="h-12 font-bold uppercase tracking-widest rounded-none"
+              className="h-12"
             >
               Go to Dashboard
             </Button>
@@ -238,23 +237,24 @@ function CurrentPlanView({ user, onReset }: { user: any; onReset: () => Promise<
 
         {/* Footer */}
         <div className="px-6 pb-6 flex items-center gap-3">
-          <ShieldAlert className="h-4 w-4 text-teal-500 animate-pulse shrink-0" />
-          <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-widest">
-            Neural Defense Protocol Active
+          <ShieldAlert className="h-4 w-4 text-teal-500 shrink-0" />
+          <span className="text-[11px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">
+            Payments secured by PayPal
           </span>
         </div>
       </div>
 
       {/* Terminate link */}
-      <button
+      <Button
+        variant="ghost"
+        color="rose"
+        size="xs"
+        icon={RefreshCcw}
         onClick={onReset}
-        className="mt-8 w-full text-center text-[10px] font-black text-slate-400 hover:text-red-400 uppercase tracking-[0.4em] transition-all flex items-center justify-center gap-3 opacity-30 hover:opacity-80 duration-500"
+        className="mt-6 mx-auto flex"
       >
-        <div className="h-px w-6 bg-current" />
-        <RefreshCcw className="h-3 w-3" />
-        Terminate Subscription
-        <div className="h-px w-6 bg-current" />
-      </button>
+        Cancel subscription
+      </Button>
     </motion.div>
   );
 }
@@ -295,7 +295,7 @@ function BillingContent() {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center">
         <div className="h-12 w-12 border-4 border-teal-500/20 border-t-teal-500 rounded-full animate-spin mb-4" />
-        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest animate-pulse">
+        <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider animate-pulse">
           {isUpdating ? 'Updating subscription...' : 'Loading...'}
         </div>
       </div>
@@ -321,7 +321,7 @@ export default function BillingPage() {
       <Suspense fallback={
         <div className="min-h-[80vh] flex flex-col items-center justify-center">
           <div className="h-12 w-12 border-4 border-teal-500/20 border-t-teal-500 rounded-full animate-spin mb-4" />
-          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest animate-pulse">Loading...</div>
+          <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider animate-pulse">Loading...</div>
         </div>
       }>
         <BillingContent />

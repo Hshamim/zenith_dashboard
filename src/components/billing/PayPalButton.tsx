@@ -71,17 +71,17 @@ export default function PayPalButton({ onSubscribe }: PayPalButtonProps) {
   };
   return (
     <div className="w-full">
-      <div className="bg-white dark:bg-slate-950 p-6 rounded-none border border-teal-500/10 dark:border-teal-500/10 shadow-[0_10px_30px_-15px_rgba(20,184,166,0.1)]">
+      <div className="bg-white dark:bg-slate-950 p-6 rounded border border-teal-500/10 dark:border-teal-500/10 shadow-[0_10px_30px_-15px_rgba(20,184,166,0.1)]">
         <div className="flex items-center justify-between mb-4">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Premium Checkout</span>
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Premium Checkout</span>
             <div className="flex items-center gap-1.5">
                 <div className="h-1.5 w-1.5 bg-teal-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(20,184,166,0.5)]" />
-                <span className="text-[9px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-widest">Zenith Active</span>
+                <span className="text-[11px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">Zenith Active</span>
             </div>
         </div>
         {isPending ? (
-          <div className="h-[48px] w-full bg-teal-500/5 border border-teal-500/20 rounded-none flex items-center justify-center animate-pulse">
-            <span className="text-[10px] font-bold text-teal-600/70 dark:text-teal-400/70 uppercase tracking-widest flex items-center gap-2">
+          <div className="h-[48px] w-full bg-teal-500/5 border border-teal-500/20 rounded flex items-center justify-center animate-pulse">
+            <span className="text-[11px] font-bold text-teal-600/70 dark:text-teal-400/70 uppercase tracking-wider flex items-center gap-2">
               <div className="h-3 w-3 border-2 border-teal-500/30 border-t-teal-500 rounded-full animate-spin" />
               Loading Secure Gateway
             </span>

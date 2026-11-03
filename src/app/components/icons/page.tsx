@@ -35,7 +35,8 @@ import {
   faSlack, faApple, faGoogle, faAmazon, faMicrosoft 
 } from '@fortawesome/free-brands-svg-icons';
 
-import { cn } from '@/lib/utils';
+import SegmentedControl from '@/components/ui/SegmentedControl';
+import Input from '@/components/ui/Input';
 
 const lucideIcons = [
   { name: 'Home', icon: Home }, { name: 'Users', icon: Users }, { name: 'Analytics', icon: BarChart3 }, { name: 'Email', icon: Mail },
@@ -105,42 +106,31 @@ export default function IconsPage() {
     <div className="w-full space-y-6 pb-12">
       <PageHeader 
         title="Icons Library" 
-        breadcrumbs={["Zenith", "Components", "Icons"]} 
+        subtitle="Browse and search the Lucide and Font Awesome icon sets."
+        breadcrumbs={["Zenith", "Components", "Icons"]}
       />
 
       {/* Tabs & Search */}
       <div className="bg-white dark:bg-[#32363b] p-6 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row gap-6 items-center justify-between">
-        <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-md">
-            <button 
-                onClick={() => setActiveTab('lucide')}
-                className={cn(
-                    "px-4 py-2 text-xs font-bold uppercase rounded transition-all",
-                    activeTab === 'lucide' ? "bg-white dark:bg-slate-700 text-teal-600 shadow-sm" : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
-                )}
-            >
-                Lucide Icons ({lucideIcons.length})
-            </button>
-            <button 
-                onClick={() => setActiveTab('fontawesome')}
-                className={cn(
-                    "px-4 py-2 text-xs font-bold uppercase rounded transition-all",
-                    activeTab === 'fontawesome' ? "bg-white dark:bg-slate-700 text-teal-600 shadow-sm" : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
-                )}
-            >
-                Font Awesome ({fontAwesomeIcons.length})
-            </button>
-        </div>
+        <SegmentedControl
+            label="Icon library"
+            size="md"
+            value={activeTab}
+            onChange={setActiveTab}
+            options={[
+                { value: 'lucide', label: `Lucide Icons (${lucideIcons.length})` },
+                { value: 'fontawesome', label: `Font Awesome (${fontAwesomeIcons.length})` },
+            ]}
+        />
 
-        <div className="w-full max-w-md relative">
-          <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-          <input 
-            type="text"
-            placeholder={`Search ${activeTab === 'lucide' ? 'Lucide' : 'Font Awesome'} icons...`}
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900 dark:text-white"
-          />
-        </div>
+        <Input
+          icon={SearchIcon}
+          type="text"
+          placeholder={`Search ${activeTab === 'lucide' ? 'Lucide' : 'Font Awesome'} icons...`}
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          wrapperClassName="w-full max-w-md"
+        />
       </div>
 
       {/* Icons Grid */}
@@ -182,7 +172,7 @@ export default function IconsPage() {
         <div className="space-y-8">
           
           <div className="space-y-4">
-            <h5 className="text-sm font-bold text-white uppercase tracking-widest border-l-2 border-teal-500 pl-3">1. Lucide React (Default)</h5>
+            <h5 className="text-sm font-bold text-white border-l-2 border-teal-500 pl-3">1. Lucide React (Default)</h5>
             <p className="text-sm text-slate-400">Lightweight, stroke-based icons. Best for dashboards and thin-line aesthetics.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <pre className="bg-slate-800/50 p-4 rounded border border-slate-700 text-xs text-slate-300 overflow-x-auto">
@@ -195,7 +185,7 @@ export default function IconsPage() {
           </div>
 
           <div className="space-y-4">
-            <h5 className="text-sm font-bold text-white uppercase tracking-widest border-l-2 border-teal-500 pl-3">2. Font Awesome (Solid & Brands)</h5>
+            <h5 className="text-sm font-bold text-white border-l-2 border-teal-500 pl-3">2. Font Awesome (Solid & Brands)</h5>
             <p className="text-sm text-slate-400">Industry standard for solid icons and company logos. Best for variety and brand representation.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <pre className="bg-slate-800/50 p-4 rounded border border-slate-700 text-xs text-slate-300 overflow-x-auto">

@@ -27,8 +27,8 @@ export default function Badge({
   return (
     <span 
       className={cn(
-        "inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
-        variant === 'pill' ? "rounded-full px-3 py-1 bg-slate-800 text-white font-extrabold" : "rounded",
+        "inline-flex items-center px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide",
+        variant === 'pill' ? "rounded-full px-3 py-1" : "rounded",
         colors[color],
         className
       )}

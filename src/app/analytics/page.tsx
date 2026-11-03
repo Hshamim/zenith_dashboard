@@ -44,7 +44,7 @@ const churnData = [
   { name: 'New', value: 100 },
 ];
 
-const COLORS = ['#0d9488', '#10b981', '#f43f5e', '#6366f1'];
+const COLORS = ['#0d9488', '#f59e0b', '#f43f5e', '#6366f1'];
 
 const activeUsersData = [
   { day: 'Mon', count: 1200 },
@@ -116,14 +116,12 @@ export default function AnalyticsPage() {
 
   return (
     <div className="w-full space-y-6 pb-12">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <PageHeader 
-        title="Data Analytics" 
+      <PageHeader
+        title="Data Analytics"
         subtitle="Analyze your performance metrics and customer behavior in real-time."
-        breadcrumbs={["Zenith", "Main", "Analytics"]} 
-      />
-        <div className="flex items-center gap-3">
-          <Select 
+        breadcrumbs={["Zenith", "Main", "Analytics"]}
+        actions={<>
+          <Select
             value={timeframe}
             onChange={setTimeframe}
             options={[
@@ -143,8 +141,8 @@ export default function AnalyticsPage() {
           >
             Export
           </Button>
-        </div>
-      </div>
+        </>}
+      />
 
       {/* Analytics KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -156,7 +154,7 @@ export default function AnalyticsPage() {
         ].map((kpi, i) => (
           <div key={i} className="bg-white dark:bg-[#32363b] p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">{kpi.label}</span>
+              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">{kpi.label}</span>
               <div className={cn(
                 "h-8 w-8 rounded flex items-center justify-center",
                 kpi.color === 'teal' ? "bg-teal-500/10 text-teal-600" : 
@@ -166,9 +164,9 @@ export default function AnalyticsPage() {
               </div>
             </div>
             <div className="flex items-end justify-between">
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">{kpi.value}</h3>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">{kpi.value}</h3>
               <span className={cn(
-                "text-[10px] font-extrabold",
+                "text-[11px] font-bold",
                 kpi.diff.startsWith('+') ? "text-teal-500" : "text-rose-500"
               )}>
                 {kpi.diff}
@@ -182,15 +180,15 @@ export default function AnalyticsPage() {
         {/* Main Revenue Chart */}
         <div className="lg:col-span-2 bg-white dark:bg-[#32363b] p-6 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center justify-between mb-8">
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">MRR Growth vs Target</h4>
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white">MRR Growth vs Target</h4>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-teal-600" />
-                <span className="text-[10px] font-bold text-slate-500 uppercase">Actual MRR</span>
+                <span className="text-[11px] font-bold text-slate-500 uppercase">Actual MRR</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-slate-400" />
-                <span className="text-[10px] font-bold text-slate-500 uppercase">Target</span>
+                <span className="text-[11px] font-bold text-slate-500 uppercase">Target</span>
               </div>
             </div>
           </div>
@@ -231,7 +229,7 @@ export default function AnalyticsPage() {
 
         {/* Traffic Sources - Pie Chart */}
         <div className="bg-white dark:bg-[#32363b] p-6 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-8">Churn Analysis</h4>
+          <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-8">Churn Analysis</h4>
           <div className="h-[250px] w-full">
             <ResponsiveContainer width="100%" height={250}>
               <PieChart>
@@ -267,7 +265,7 @@ export default function AnalyticsPage() {
 
         {/* Session Duration - Area Chart */}
         <div className="lg:col-span-3 bg-white dark:bg-[#32363b] p-6 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-8">Active Users Growth</h4>
+          <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-8">Active Users Growth</h4>
           <div className="h-[200px] w-full">
             <ResponsiveContainer width="100%" height={200}>
               <AreaChart data={activeUserData}>
@@ -303,17 +301,17 @@ export default function AnalyticsPage() {
           <div className="absolute top-0 right-0 p-8 opacity-10">
             <TrendingUp className="h-32 w-32 text-teal-500" />
           </div>
-          <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-6 flex items-center gap-2">
+          <h4 className="text-sm font-bold text-white mb-6 flex items-center gap-2">
             <div className="h-2 w-2 rounded-full bg-teal-500 animate-pulse" />
             Smart Insights
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
             <div className="bg-slate-800/50 p-4 rounded-md border border-slate-700/50">
-              <span className="text-[10px] font-bold text-teal-400 uppercase tracking-widest block mb-1">Growth Opportunity</span>
+              <span className="text-[11px] font-bold text-teal-400 uppercase tracking-wider block mb-1">Growth Opportunity</span>
               <p className="text-sm text-slate-300 font-medium">Your MRR is growing 15% faster than your target. Consider increasing your customer acquisition budget by 10%.</p>
             </div>
             <div className="bg-slate-800/50 p-4 rounded-md border border-slate-700/50">
-              <span className="text-[10px] font-bold text-rose-400 uppercase tracking-widest block mb-1">Risk Alert</span>
+              <span className="text-[11px] font-bold text-rose-400 uppercase tracking-wider block mb-1">Risk Alert</span>
               <p className="text-sm text-slate-300 font-medium">Churn rate for the "Expansion" cohort has spiked by 2%. Investigation of recent feature changes recommended.</p>
             </div>
           </div>

@@ -8,6 +8,7 @@ import { premiumVariants } from '@/lib/animations';
 import Logo from '@/components/Logo';
 import { useAuth } from '@/components/AuthProvider';
 import Button from '@/components/ui/Button';
+import Input from '@/components/ui/Input';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/components/ui/Toast';
 
@@ -56,14 +57,13 @@ export default function RegisterPage() {
   return (
     <div className="min-h-[calc(100vh-140px)] flex items-center justify-center p-4">
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-5xl bg-white dark:bg-[#32363b] rounded-lg border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col md:flex-row"
       >
         {/* Left Side: Brand/Premium Showcase */}
         <div className="md:w-5/12 bg-[#1a1d21] p-8 md:p-12 text-white flex flex-col justify-between relative overflow-hidden hidden md:flex">
           {/* Background Decorative Elements */}
-          <div className="absolute top-0 left-0 w-full h-full bg-[url('/brain/a61c9979-95f1-47dc-bea1-3cf4141ae01f/_1773418700573.png')] bg-cover bg-center opacity-20" />
           <div className="absolute top-0 left-0 w-full h-full bg-linear-to-br from-teal-500/20 via-transparent to-slate-900/50 pointer-events-none" />
           
           <div className="relative z-10">
@@ -71,16 +71,16 @@ export default function RegisterPage() {
               <Logo brandName="Zenith" className="text-white" />
             </div>
             <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-4xl font-extrabold leading-[1.1] mb-6 tracking-tight text-white"
+              className="text-4xl font-bold leading-[1.1] mb-6 tracking-tight text-white"
             >
                Modern SaaS <br />
                <span className="text-teal-400">Intelligence.</span>
             </motion.h2>
             <motion.p 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               className="text-slate-300 text-base leading-relaxed max-w-sm"
@@ -97,15 +97,15 @@ export default function RegisterPage() {
               className="bg-white/5 backdrop-blur-md p-4 rounded-xl border border-white/10 shadow-2xl"
             >
                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Active Users</span>
-                  <span className="text-[10px] font-bold text-teal-400 bg-teal-400/10 px-2 py-0.5 rounded">Real-time</span>
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Active Users</span>
+                  <span className="text-[11px] font-bold text-teal-400 bg-teal-400/10 px-2 py-0.5 rounded">Real-time</span>
                </div>
                <div className="text-2xl font-bold">12,402</div>
                <div className="mt-3 flex -space-x-2">
                   {[1,2,3,4].map(i => (
                     <div key={i} className="h-6 w-6 rounded-full border border-slate-800 bg-slate-700" />
                   ))}
-                  <div className="h-6 w-6 rounded-full border border-slate-800 bg-teal-600 flex items-center justify-center text-[8px] font-bold">+99</div>
+                  <div className="h-6 w-6 rounded-full border border-slate-800 bg-teal-600 flex items-center justify-center text-[11px] font-bold">+99</div>
                </div>
             </motion.div>
 
@@ -120,7 +120,7 @@ export default function RegisterPage() {
                     <ShieldCheck className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Security Status</div>
+                    <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-none mb-1">Security Status</div>
                     <div className="text-sm font-bold">Verified</div>
                   </div>
                </div>
@@ -131,7 +131,7 @@ export default function RegisterPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="relative z-10 text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold"
+            className="relative z-10 text-[11px] text-slate-500 uppercase tracking-wider font-bold"
           >
             © 2026 Zenith / Advanced Engineering
           </motion.div>
@@ -151,60 +151,50 @@ export default function RegisterPage() {
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">First Name</label>
-                    <div className="relative">
-                        <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                        <input 
-                            type="text" 
-                            required
-                            value={formData.firstName}
-                            onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                            placeholder="John"
-                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900 dark:text-white"
-                        />
-                    </div>
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">First Name</label>
+                    <Input
+                        icon={User}
+                        type="text"
+                        required
+                        value={formData.firstName}
+                        onChange={(e) => setFormData({...formData, firstName: e.target.value})}
+                        placeholder="John"
+                    />
                 </div>
                 <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Last Name</label>
-                    <input 
-                        type="text" 
+                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Last Name</label>
+                    <Input
+                        type="text"
                         required
                         value={formData.lastName}
                         onChange={(e) => setFormData({...formData, lastName: e.target.value})}
                         placeholder="Doe"
-                        className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900 dark:text-white"
                     />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Email Address</label>
-                <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                    <input 
-                        type="email" 
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({...formData, email: e.target.value})}
-                        placeholder="john@example.com"
-                        className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900 dark:text-white"
-                    />
-                </div>
+                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Email Address</label>
+                <Input
+                    icon={Mail}
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    placeholder="john@example.com"
+                />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Password</label>
-                <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                    <input 
-                        type="password" 
-                        required
-                        value={formData.password}
-                        onChange={(e) => setFormData({...formData, password: e.target.value})}
-                        placeholder="••••••••"
-                        className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all text-slate-900 dark:text-white"
-                    />
-                </div>
+                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Password</label>
+                <Input
+                    icon={Lock}
+                    type="password"
+                    required
+                    value={formData.password}
+                    onChange={(e) => setFormData({...formData, password: e.target.value})}
+                    placeholder="••••••••"
+                />
               </div>
 
               <div className="flex items-center gap-2 py-2">
@@ -221,14 +211,14 @@ export default function RegisterPage() {
                 size="lg"
                 className="mt-4"
               >
-                {loading ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
+                {loading ? "Creating account..." : "Create account"}
               </Button>
 
               <div className="relative flex items-center justify-center py-6">
                 <div className="absolute inset-0 flex items-center">
                     <div className="w-full border-t border-slate-100 dark:border-slate-800"></div>
                 </div>
-                <span className="relative px-4 bg-white dark:bg-[#32363b] text-[10px] font-bold text-slate-400 uppercase tracking-widest">OR REGISTER WITH</span>
+                <span className="relative px-4 bg-white dark:bg-[#32363b] text-[11px] font-bold text-slate-400 uppercase tracking-wider">Or register with</span>
               </div>
 
               <div className="grid grid-cols-2 gap-4">

@@ -45,27 +45,27 @@ function SuccessContent() {
           </motion.div>
         </div>
 
-        <h1 className="text-3xl font-black text-slate-900 dark:text-white mb-2">Payment Successful!</h1>
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Payment Successful!</h1>
         <p className="text-slate-500 dark:text-slate-400 mb-8">
           Thank you for your purchase. Your account has been upgraded and is now active.
         </p>
 
         <div className="bg-white dark:bg-[#1a1d21] rounded-lg shadow-xl border border-slate-200 dark:border-white/5 p-8 mb-8 text-left space-y-4 relative overflow-hidden">
           <div className="flex justify-between items-center pb-4 border-b border-slate-100 dark:border-white/5">
-            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Order ID</span>
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Order ID</span>
             <span className="text-xs font-mono font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-white/5 px-2 py-1 rounded">
               {orderID || 'PAYPAL-SIM-12345'}
             </span>
           </div>
           <div className="flex justify-between items-center">
-            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Plan Activated</span>
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Plan Activated</span>
             <div className="flex items-center gap-2">
               <Zap className="h-3 w-3 text-emerald-500" />
               <span className="text-xs font-bold text-slate-900 dark:text-white">Zenith Pro Ultra</span>
             </div>
           </div>
           <div className="flex justify-between items-center">
-            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Security Status</span>
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Security Status</span>
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-3 w-3 text-blue-500" />
               <span className="text-xs font-bold text-slate-900 dark:text-white">Verified Secure</span>
@@ -74,7 +74,7 @@ function SuccessContent() {
         </div>
 
         <div className="space-y-4 mb-8">
-            <div className="flex items-center justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">
+            <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">
                 <span>Finalizing your portal</span>
                 <span>{Math.round(((6 - countdown) / 6) * 100)}%</span>
             </div>
@@ -86,8 +86,8 @@ function SuccessContent() {
                     className="h-full bg-emerald-500"
                 />
             </div>
-            <p className="text-[10px] font-black text-teal-500 uppercase tracking-[0.2em] animate-pulse">
-                Redirecting to your elite dashboard in {countdown}s...
+            <p className="text-[11px] font-bold text-teal-500 uppercase tracking-wider animate-pulse">
+                Redirecting to your dashboard in {countdown}s...
             </p>
         </div>
 

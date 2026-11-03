@@ -34,7 +34,11 @@ import {
   ArrowUpDown
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import Avatar from '@/components/ui/Avatar';
 import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
+import Input from '@/components/ui/Input';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 import { motion, AnimatePresence, Reorder, useDragControls } from 'framer-motion';
 import { premiumVariants } from '@/lib/animations';
 import { AuthUser } from '@/lib/auth';
@@ -136,7 +140,7 @@ const TextHighlight = ({ text, highlight }: { text: string; highlight: string })
     <span>
       {parts.map((part, i) => 
         regex.test(part) ? (
-          <span key={i} className="bg-teal-500/20 text-teal-700 dark:text-teal-400 rounded-none px-0.5">{part}</span>
+          <span key={i} className="bg-teal-500/20 text-teal-700 dark:text-teal-400 rounded px-0.5">{part}</span>
         ) : (
           <span key={i}>{part}</span>
         )
@@ -149,15 +153,15 @@ const EmptyColumn = ({ onAddTask }: { onAddTask: () => void }) => (
   <motion.div 
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
-    className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-none bg-white/5 dark:bg-slate-900/20 flex-1 min-h-[200px] text-center group cursor-pointer hover:border-teal-500/30 transition-all"
+    className="flex flex-col items-center justify-center p-8 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded bg-white/5 dark:bg-slate-900/20 flex-1 min-h-[200px] text-center group cursor-pointer hover:border-teal-500/30 transition-all"
     onClick={onAddTask}
   >
-    <div className="h-10 w-10 rounded-none bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-teal-500/10 transition-all">
+    <div className="h-10 w-10 rounded bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-teal-500/10 transition-all">
       <Plus className="h-5 w-5 text-slate-400 group-hover:text-teal-500 transition-colors" />
     </div>
-    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 italic">Initiate Sequence</p>
-    <span className="text-[10px] font-bold text-teal-600 hover:text-teal-700 uppercase tracking-wider underline underline-offset-4">
-      Add First Objective
+    <p className="text-sm font-medium text-slate-500 mb-2">No tasks yet</p>
+    <span className="text-sm font-semibold text-teal-600 hover:text-teal-700 underline underline-offset-4">
+      Add the first task
     </span>
   </motion.div>
 );
@@ -170,18 +174,16 @@ const BoardSettingsPopover = ({ settings, onChange, isOpen, onToggle }: {
   onToggle: () => void;
 }) => (
   <div className="relative">
-    <button 
+    <Button
       onClick={onToggle}
-      className={cn(
-        "flex items-center gap-2 px-3 py-2 rounded-none border text-[10px] font-black uppercase tracking-widest transition-all",
-        isOpen
-          ? "bg-teal-500/10 border-teal-500/30 text-teal-600 dark:text-teal-400"
-          : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 hover:border-teal-500/30"
-      )}
+      size="sm"
+      variant={isOpen ? 'soft' : 'outline'}
+      color={isOpen ? 'teal' : 'slate'}
+      icon={SlidersHorizontal}
+      aria-expanded={isOpen}
     >
-      <SlidersHorizontal className="h-3.5 w-3.5" />
-      Board Settings
-    </button>
+      Board settings
+    </Button>
 
     <AnimatePresence>
       {isOpen && (
@@ -189,10 +191,10 @@ const BoardSettingsPopover = ({ settings, onChange, isOpen, onToggle }: {
           initial={{ opacity: 0, y: 8, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.95 }}
-          className="absolute right-0 top-full mt-2 w-72 bg-white dark:bg-[#1e2227] border border-slate-200 dark:border-slate-800 rounded-none shadow-2xl z-30 overflow-hidden"
+          className="absolute right-0 top-full mt-2 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded shadow-2xl z-30 overflow-hidden"
         >
           <div className="p-4 border-b border-slate-100 dark:border-slate-800">
-            <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+            <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <Settings2 className="h-3 w-3" /> View Preferences
             </h4>
           </div>
@@ -200,67 +202,53 @@ const BoardSettingsPopover = ({ settings, onChange, isOpen, onToggle }: {
           <div className="p-4 space-y-5">
             {/* Card Density */}
             <div className="space-y-2.5">
-              <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Card Density</label>
-              <div className="grid grid-cols-3 gap-1.5">
-                {(['compact', 'default', 'comfortable'] as CardDensity[]).map(d => (
-                  <button
-                    key={d}
-                    onClick={() => onChange({ ...settings, cardDensity: d })}
-                    className={cn(
-                      "py-2 rounded-none text-[9px] font-black uppercase tracking-widest transition-all border",
-                      settings.cardDensity === d
-                        ? "bg-teal-500/10 border-teal-500/30 text-teal-600 dark:text-teal-400 shadow-sm"
-                        : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-600"
-                    )}
-                  >
-                    {d}
-                  </button>
-                ))}
-              </div>
+              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Card Density</label>
+              <SegmentedControl<CardDensity>
+                label="Card density"
+                fullWidth
+                value={settings.cardDensity}
+                onChange={d => onChange({ ...settings, cardDensity: d })}
+                options={[
+                  { value: 'compact', label: 'Compact' },
+                  { value: 'default', label: 'Default' },
+                  { value: 'comfortable', label: 'Comfortable' },
+                ]}
+              />
             </div>
 
             {/* Sort Order */}
             <div className="space-y-2.5">
-              <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                 <ArrowUpDown className="h-3 w-3" /> Sort Order
               </label>
-              <div className="grid grid-cols-3 gap-1.5">
-                {([
-                  { key: 'manual', label: 'Manual' },
-                  { key: 'priority', label: 'Priority' },
-                  { key: 'date', label: 'Newest' }
-                ] as const).map(s => (
-                  <button
-                    key={s.key}
-                    onClick={() => onChange({ ...settings, sortBy: s.key })}
-                    className={cn(
-                      "py-2 rounded-none text-[9px] font-black uppercase tracking-widest transition-all border",
-                      settings.sortBy === s.key
-                        ? "bg-teal-500/10 border-teal-500/30 text-teal-600 dark:text-teal-400 shadow-sm"
-                        : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-600"
-                    )}
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
+              <SegmentedControl<BoardSettings['sortBy']>
+                label="Sort order"
+                fullWidth
+                value={settings.sortBy}
+                onChange={v => onChange({ ...settings, sortBy: v })}
+                options={[
+                  { value: 'manual', label: 'Manual' },
+                  { value: 'priority', label: 'Priority' },
+                  { value: 'date', label: 'Newest' },
+                ]}
+              />
             </div>
 
             {/* Show Labels Toggle */}
-            <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900/50 rounded-none border border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900/50 rounded border border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
                 {settings.showLabels ? <Eye className="h-3.5 w-3.5 text-teal-500" /> : <EyeOff className="h-3.5 w-3.5 text-slate-400" />}
-                <span className="text-[10px] font-black text-slate-600 dark:text-slate-300 uppercase tracking-wider">Show Labels</span>
+                <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Show Labels</span>
               </div>
               <button
                 onClick={() => onChange({ ...settings, showLabels: !settings.showLabels })}
                 className={cn(
-                  "w-10 h-5.5 rounded-none transition-all relative",
+                  "w-10 h-5.5 rounded transition-all relative",
                   settings.showLabels ? "bg-teal-500" : "bg-slate-200 dark:bg-slate-700"
                 )}
               >
                 <div className={cn(
-                  "absolute top-0.5 w-4.5 h-4.5 bg-white rounded-none transition-all shadow-sm",
+                  "absolute top-0.5 w-4.5 h-4.5 bg-white rounded transition-all shadow-sm",
                   settings.showLabels ? "left-5" : "left-0.5"
                 )} />
               </button>
@@ -329,7 +317,7 @@ const TaskCard = ({ task, color, onDelete, onDragStart, onTaskDrop, users, searc
       }}
       onClick={() => onSelect(task)}
       className={cn(
-        "bg-white/80 dark:bg-[#1e2227]/90 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/60 rounded-none shadow-sm cursor-grab active:cursor-grabbing transition-all group relative",
+        "bg-white/80 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/60 rounded shadow-sm cursor-grab active:cursor-grabbing transition-all group relative",
         densityClasses[density as CardDensity] || densityClasses.default,
         dropIndicator ? "ring-2 ring-teal-500 bg-teal-500/5 shadow-lg shadow-teal-500/10" : "hover:border-teal-500/50 hover:shadow-md"
       )}
@@ -342,7 +330,7 @@ const TaskCard = ({ task, color, onDelete, onDragStart, onTaskDrop, users, searc
             animate={{ opacity: 1, height: 64, marginBottom: 12 }}
             exit={{ opacity: 0, height: 0, marginBottom: 0 }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="w-full bg-teal-500/5 border-2 border-dashed border-teal-500/30 rounded-none flex items-center justify-center overflow-hidden"
+            className="w-full bg-teal-500/5 border-2 border-dashed border-teal-500/30 rounded flex items-center justify-center overflow-hidden"
           >
             <Plus className="h-4 w-4 text-teal-500/40" />
           </motion.div>
@@ -351,18 +339,18 @@ const TaskCard = ({ task, color, onDelete, onDragStart, onTaskDrop, users, searc
 
       <div className="flex gap-3">
         {/* Grip Handle & Priority */}
-        <div className={cn("w-1 shrink-0 rounded-none", pConfig.border || columnColors[color] || 'bg-transparent')} />
+        <div className={cn("w-1 shrink-0 rounded", pConfig.border || columnColors[color] || 'bg-transparent')} />
         
         <div className="flex-1">
           {/* Tags + Actions */}
           <div className="flex justify-between items-start mb-2">
             <div className="flex items-center gap-2">
               <GripVertical className="h-3 w-3 text-slate-300 dark:text-slate-600 cursor-grab active:cursor-grabbing hover:text-teal-500 transition-colors" />
-              <div className={cn("h-2 w-2 rounded-none shrink-0", pConfig.dot, `shadow-[0_0_6px] ${pConfig.glow}`)} />
+              <div className={cn("h-2 w-2 rounded shrink-0", pConfig.dot, `shadow-[0_0_6px] ${pConfig.glow}`)} />
               {showLabels && (
                 <div className="flex gap-1.5 flex-wrap">
                   {(task.tags?.split(',') || []).filter((t: string) => t.trim()).map((tag: string) => (
-                    <span key={tag} className="text-[8px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.15em] px-2 py-0.5 bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/50 rounded-none">
+                    <span key={tag} className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-2 py-0.5 bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/50 rounded">
                       {tag.trim()}
                     </span>
                   ))}
@@ -370,9 +358,13 @@ const TaskCard = ({ task, color, onDelete, onDragStart, onTaskDrop, users, searc
               )}
             </div>
             <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-               <button onClick={(e) => { e.stopPropagation(); onDelete(task.id); }} className="text-slate-300 hover:text-rose-500 p-1 transition-colors">
-                 <Trash2 className="h-3.5 w-3.5" />
-               </button>
+               <IconButton
+                 icon={Trash2}
+                 label="Delete task"
+                 size="xs"
+                 color="rose"
+                 onClick={(e) => { e.stopPropagation(); onDelete(task.id); }}
+               />
             </div>
           </div>
 
@@ -383,7 +375,7 @@ const TaskCard = ({ task, color, onDelete, onDragStart, onTaskDrop, users, searc
 
           {/* Footer */}
           <div className={cn(
-            "flex items-center justify-between text-[10px] font-bold text-slate-400/80 uppercase border-t border-slate-50 dark:border-slate-800/30 pt-2.5 mt-1",
+            "flex items-center justify-between text-[11px] font-bold text-slate-400/80 uppercase border-t border-slate-50 dark:border-slate-800/30 pt-2.5 mt-1",
             density === 'compact' && "pt-2"
           )}>
             <div className="flex items-center gap-2.5">
@@ -391,9 +383,10 @@ const TaskCard = ({ task, color, onDelete, onDragStart, onTaskDrop, users, searc
               <span className="flex items-center gap-1.5"><Paperclip className="h-3 w-3" /> {task.files}</span>
             </div>
             <div className="flex items-center gap-2">
-               <div className="h-6 w-6 rounded-none border-2 border-white dark:border-slate-800 overflow-hidden shadow-sm">
-                  <img src={(users.find((u: any) => u.id === task.assigneeId))?.avatar || 'https://i.pravatar.cc/150'} className="h-full w-full object-cover" />
-               </div>
+               {(() => {
+                  const assignee = users.find((u: any) => u.id === task.assigneeId);
+                  return <Avatar name={assignee?.name} src={assignee?.avatar} className="h-6 w-6" />;
+               })()}
             </div>
           </div>
         </div>
@@ -407,7 +400,7 @@ const TaskCard = ({ task, color, onDelete, onDragStart, onTaskDrop, users, searc
             animate={{ opacity: 1, height: 64, marginTop: 12 }}
             exit={{ opacity: 0, height: 0, marginTop: 0 }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="w-full bg-teal-500/5 border-2 border-dashed border-teal-500/30 rounded-none flex items-center justify-center overflow-hidden"
+            className="w-full bg-teal-500/5 border-2 border-dashed border-teal-500/30 rounded flex items-center justify-center overflow-hidden"
           >
             <Plus className="h-4 w-4 text-teal-500/40" />
           </motion.div>
@@ -501,7 +494,7 @@ const ColumnItem = ({
            setDraggedTaskId(null);
         }}
         className={cn(
-          "backdrop-blur-xl rounded-none border flex flex-col h-full shadow-lg relative group/column transition-all duration-200",
+          "backdrop-blur-xl rounded border flex flex-col h-full shadow-lg relative group/column transition-all duration-200",
           dragOverColumnId === column.id && draggedTaskId
             ? "bg-teal-50/60 dark:bg-teal-900/10 border-teal-500/40 shadow-teal-500/10 scale-[1.01]"
             : "bg-white/40 dark:bg-slate-900/40 border-white dark:border-slate-800/80"
@@ -519,49 +512,50 @@ const ColumnItem = ({
             <div onPointerDown={(e) => dragControls.start(e)} className="cursor-grab active:cursor-grabbing p-1 -ml-1 hover:text-teal-500 transition-colors">
               <GripVertical className="h-4 w-4 text-slate-300 dark:text-slate-600" />
             </div>
-            <div className={cn("h-3 w-3 rounded-none shadow-sm transition-colors", colorClasses[column.color] || 'bg-teal-500')} />
-            <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-700 dark:text-slate-300">
+            <div className={cn("h-3 w-3 rounded shadow-sm transition-colors", colorClasses[column.color] || 'bg-teal-500')} />
+            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300">
               {column.title}
-              {!column.isCollapsed && <span className="ml-2 text-[10px] text-slate-400 font-bold">({column.tasks.length}{column.limit > 0 ? `/${column.limit}` : ''})</span>}
+              {!column.isCollapsed && <span className="ml-2 text-[11px] text-slate-400 font-bold">({column.tasks.length}{column.limit > 0 ? `/${column.limit}` : ''})</span>}
             </h3>
           </div>
           
           <div className={cn("flex items-center gap-1 relative z-10", column.isCollapsed && "flex-col")}>
             {isPro && !column.isCollapsed && (
-              <button
+              <IconButton
+                icon={Sparkles}
+                label="AI Task Suggestion"
+                size="xs"
+                color="teal"
                 onClick={() => setUpgradeModalOpen(false)}
-                className="p-1.5 text-teal-500 hover:bg-teal-500/10 rounded-none transition-colors" title="AI Task Suggestion">
-                <Sparkles className="h-3.5 w-3.5" />
-              </button>
+              />
             )}
             {!isPro && !column.isCollapsed && (
-              <button
+              <IconButton
+                icon={Sparkles}
+                label="Upgrade for AI features"
+                size="xs"
                 onClick={() => setUpgradeModalOpen(true)}
-                className="p-1.5 text-slate-400 hover:text-teal-500 hover:bg-teal-500/10 rounded-none transition-colors" title="Upgrade for AI features">
-                <Sparkles className="h-3.5 w-3.5" />
-              </button>
+              />
             )}
-            <button 
+            <IconButton
+              icon={column.isCollapsed ? ChevronRight : ChevronLeft}
+              label={column.isCollapsed ? "Expand column" : "Collapse column"}
+              size="xs"
               onClick={() => onToggleCollapse(column.id, column.isCollapsed)}
-              className="p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-none transition-colors"
-            >
-              {column.isCollapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
-            </button>
+            />
             <div className="relative group/menu">
-               <button className="p-1.5 text-slate-300 hover:text-slate-500 transition-colors">
-                  <MoreVertical className="h-3.5 w-3.5" />
-               </button>
-               <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-none shadow-2xl py-2 opacity-0 group-hover/menu:opacity-100 pointer-events-none group-hover/menu:pointer-events-auto transition-all z-20">
-                  <button onClick={() => setSelectedSettingsColumn(column)} className="w-full text-left px-4 py-2 text-[10px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 uppercase tracking-widest flex items-center gap-2">
+               <IconButton icon={MoreVertical} label="Column options" size="xs" aria-haspopup="menu" />
+               <div className="absolute right-0 top-full mt-1 w-40 bg-white dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded shadow-2xl py-2 opacity-0 group-hover/menu:opacity-100 pointer-events-none group-hover/menu:pointer-events-auto transition-all z-20">
+                  <button onClick={() => setSelectedSettingsColumn(column)} className="w-full text-left px-4 py-2 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 uppercase tracking-wider flex items-center gap-2">
                      <Settings2 className="h-3.5 w-3.5" />
                      Settings
                   </button>
-                  <button onClick={() => setSelectedSettingsColumn(column)} className="w-full text-left px-4 py-2 text-[10px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 uppercase tracking-widest flex items-center gap-2">
+                  <button onClick={() => setSelectedSettingsColumn(column)} className="w-full text-left px-4 py-2 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 uppercase tracking-wider flex items-center gap-2">
                      <Edit2 className="h-3.5 w-3.5" />
                      Rename
                   </button>
                   <div className="h-px bg-slate-100 dark:bg-slate-800 my-1 mx-2" />
-                  <button onClick={() => onDeleteColumn(column.id)} className="w-full text-left px-4 py-2 text-[10px] font-bold text-rose-500 hover:bg-rose-500/5 uppercase tracking-widest flex items-center gap-2">
+                  <button onClick={() => onDeleteColumn(column.id)} className="w-full text-left px-4 py-2 text-[11px] font-bold text-rose-500 hover:bg-rose-500/5 uppercase tracking-wider flex items-center gap-2">
                      <Trash2 className="h-3.5 w-3.5" />
                      Delete
                   </button>
@@ -574,9 +568,9 @@ const ColumnItem = ({
           <>
             <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
               {column.limit > 0 && column.tasks.length >= column.limit && (
-                <div className="px-3 py-1.5 bg-rose-500/10 border border-rose-500/20 rounded-none flex items-center gap-2">
-                   <div className="h-1.5 w-1.5 rounded-none bg-rose-500 animate-pulse" />
-                   <span className="text-[9px] font-black text-rose-600 dark:text-rose-400 uppercase tracking-widest">Throughput Limit Reached</span>
+                <div className="px-3 py-1.5 bg-rose-500/10 border border-rose-500/20 rounded flex items-center gap-2">
+                   <div className="h-1.5 w-1.5 rounded bg-rose-500 animate-pulse" />
+                   <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">Throughput Limit Reached</span>
                 </div>
               )}
               
@@ -605,13 +599,13 @@ const ColumnItem = ({
                 <motion.div 
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-white/80 dark:bg-slate-900 border border-teal-500/50 p-4 rounded-none shadow-xl"
+                  className="bg-white/80 dark:bg-slate-900 border border-teal-500/50 p-4 rounded shadow-xl"
                 >
                   <textarea 
                     autoFocus 
                     value={newTaskTitle} 
                     onChange={(e) => setNewTaskTitle(e.target.value)} 
-                    placeholder="Input objective..." 
+                    placeholder="Task title..." 
                     className="w-full bg-transparent outline-none text-[13px] font-medium text-slate-800 dark:text-slate-200 resize-none" 
                     onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onAddTaskLocal(); } }}
                   />
@@ -629,10 +623,10 @@ const ColumnItem = ({
             <div className="p-4 border-t border-white/30 dark:border-slate-800/20">
               <button 
                 onClick={() => setIsAddingTask(true)}
-                className="w-full py-2 flex items-center justify-center gap-2 text-slate-400 hover:text-teal-500 hover:bg-teal-500/5 transition-all text-[10px] font-black uppercase tracking-widest border border-dashed border-slate-200 dark:border-slate-800 hover:border-teal-500/30 group"
+                className="w-full py-2 flex items-center justify-center gap-2 text-slate-400 hover:text-teal-500 hover:bg-teal-500/5 transition-all text-sm font-medium border border-dashed border-slate-200 dark:border-slate-800 hover:border-teal-500/30 group"
               >
                 <Plus className="h-3.5 w-3.5 group-hover:scale-110 transition-transform" />
-                Add Thread
+                Add task
               </button>
             </div>
           </>
@@ -819,15 +813,17 @@ export default function KanbanClient({ initialData, allUsers, currentUser }: Kan
   }, [showBoardSettings]);
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden bg-slate-50 dark:bg-[#0f1115]" onDragEnd={handleDragEnd}>
+    <div className="flex flex-col h-[calc(100vh-150px)] min-h-[560px] overflow-hidden" onDragEnd={handleDragEnd}>
       <PageHeader 
         title="Project Roadmap" 
-        subtitle="100% Self-Hosted Pure Ownership Backend"
+        subtitle="Plan, prioritize and track work across your team."
+        breadcrumbs={["Zenith", "Apps", "Kanban"]}
+        className="mb-6"
         actions={
           <div className="flex items-center gap-3">
-            <div className={cn("flex items-center gap-2 text-[10px] font-bold transition-all px-3 py-1.5 bg-white dark:bg-slate-900 rounded-none border border-slate-200 dark:border-slate-800 shadow-sm", isPending ? "text-teal-500 opacity-100" : "text-slate-400 opacity-0")}>
+            <div aria-live="polite" className={cn("flex items-center gap-2 text-xs font-medium text-teal-600 dark:text-teal-400 transition-opacity", isPending ? "opacity-100" : "opacity-0")}>
               <Clock className="h-3.5 w-3.5 animate-spin" /> 
-              Syncing Core...
+              Saving…
             </div>
             <Button variant="outline" color="slate" icon={Filter}>Filters</Button>
             <Button variant="solid" color="teal" icon={Plus} onClick={() => setIsAddingColumn(true)}>New Column</Button>
@@ -835,20 +831,19 @@ export default function KanbanClient({ initialData, allUsers, currentUser }: Kan
         }
       />
       
-      <div className="px-8 pb-6 flex items-center justify-between">
+      <div className="pb-6 flex flex-wrap items-center justify-between gap-4">
          <div className="flex items-center gap-4">
-            <div className="relative w-72">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-              <input 
-                type="text" 
-                placeholder="Search matrix..." 
-                value={searchQuery} 
-                onChange={(e) => setSearchQuery(e.target.value)} 
-                className="w-full bg-white dark:bg-slate-900/40 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-none py-2 pl-10 pr-4 text-xs font-medium focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all shadow-inner" 
-              />
-            </div>
+            <Input
+              icon={Search}
+              size="sm"
+              wrapperClassName="w-full sm:w-72"
+              type="text"
+              placeholder="Search tasks..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
             {isPro && (
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-teal-500/10 rounded-none border border-teal-500/20 text-teal-600 dark:text-teal-400 text-[9px] font-black uppercase tracking-widest shadow-sm">
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-teal-500/10 rounded border border-teal-500/20 text-teal-600 dark:text-teal-400 text-[11px] font-bold uppercase tracking-wider shadow-sm">
                 <Sparkles className="h-3 w-3" />
                 Zenith Pro Active
               </div>
@@ -865,7 +860,7 @@ export default function KanbanClient({ initialData, allUsers, currentUser }: Kan
       </div>
 
       <div className="flex-1 overflow-x-auto pb-8 custom-scrollbar relative">
-        <Reorder.Group axis="x" values={optimisticColumns} onReorder={handleColumnReorder} className="flex h-full px-8 gap-6 min-w-max">
+        <Reorder.Group axis="x" values={optimisticColumns} onReorder={handleColumnReorder} className="flex h-full gap-6 min-w-max">
           {optimisticColumns.map((column, colIdx) => (
             <ColumnItem 
               key={column.id}
@@ -902,24 +897,24 @@ export default function KanbanClient({ initialData, allUsers, currentUser }: Kan
              <motion.div 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="bg-white dark:bg-[#1e2227] p-8 rounded-none shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-sm"
+              className="bg-white dark:bg-slate-900 p-8 rounded shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-sm"
              >
-                <h3 className="text-sm font-black uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                <h3 className="text-sm font-bold mb-6 flex items-center gap-2">
                   <Plus className="h-4 w-4 text-teal-500" />
-                  Define New Axis
+                  New column
                 </h3>
-                <input 
+                <Input
                   autoFocus
-                  type="text" 
-                  value={newColumnTitle} 
+                  type="text"
+                  value={newColumnTitle}
                   onChange={(e) => setNewColumnTitle(e.target.value)}
                   placeholder="Column title..."
-                  className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none px-4 py-3 text-sm focus:ring-2 focus:ring-teal-500/20 outline-none mb-6"
+                  className="mb-6"
                   onKeyDown={(e) => { if (e.key === 'Enter') onCreateColumn(); }}
                 />
                 <div className="flex gap-3">
                    <Button fullWidth variant="outline" onClick={() => setIsAddingColumn(false)}>Cancel</Button>
-                   <Button fullWidth color="teal" onClick={onCreateColumn}>Authorize</Button>
+                   <Button fullWidth color="teal" onClick={onCreateColumn}>Create column</Button>
                 </div>
              </motion.div>
           </div>

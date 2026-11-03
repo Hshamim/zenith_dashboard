@@ -133,7 +133,7 @@ export default function Sidebar() {
           </span>
         )}
         {locked && !isCollapsed && (
-          <span className="ml-auto text-[8px] font-black text-amber-500 uppercase tracking-widest bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
+          <span className="ml-auto text-[11px] font-bold text-amber-500 uppercase tracking-wider bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
             PRO
           </span>
         )}
@@ -161,13 +161,13 @@ export default function Sidebar() {
           
           <div className="relative z-10">
             {/* FIXED: Changed p to div to avoid hydration mismatch with nested items */}
-            <div className="text-[9px] font-black uppercase tracking-[0.4em] text-teal-400 mb-1.5 flex items-center gap-2">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-teal-400 mb-1.5 flex items-center gap-2">
               <span className="h-1 w-1 bg-teal-500 rounded-full animate-pulse inline-block" />
               Elite Access
             </div>
-            <h4 className="text-xs font-black mb-3 text-white uppercase tracking-wider">Zenith Premium</h4>
-            <div className="text-[10px] mb-4 text-slate-400 leading-relaxed font-bold uppercase tracking-tight">
-              Unlock Analytics, Kanban, and Neural Leads.
+            <h4 className="text-sm font-bold mb-3 text-white">Zenith Premium</h4>
+            <div className="text-[11px] mb-4 text-slate-400 leading-relaxed font-bold uppercase tracking-tight">
+              Unlock Analytics, Kanban and lead scoring.
             </div>
             <Button 
                 onClick={() => setUpgradeModalOpen(true)}
@@ -175,7 +175,7 @@ export default function Sidebar() {
                 color="teal"
                 size="sm"
                 fullWidth
-                className="font-black h-10 text-[10px] uppercase tracking-widest rounded-md transition-all shadow-md shadow-teal-500/10"
+                className="font-bold h-10 text-[11px] uppercase tracking-wider rounded-md transition-all shadow-md shadow-teal-500/10"
               >
                 Upgrade Now
               </Button>
@@ -185,27 +185,13 @@ export default function Sidebar() {
     }
 
     return (
-      <div className="p-5 rounded-lg bg-linear-to-br from-teal-600 to-teal-800 text-white shadow-xl relative overflow-hidden group border border-teal-400/20">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 pointer-events-none" />
-        <motion.div 
-          animate={{ 
-            rotate: [0, 360],
-            opacity: [0.1, 0.2, 0.1]
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute -right-4 -top-4"
-        >
-          <Zap className="h-20 w-20 text-white" fill="white" />
-        </motion.div>
-        
-        <div className="relative z-10 text-center">
-          <div className="flex justify-center mb-3">
-             <div className="p-2 bg-white/20 rounded-md backdrop-blur-md">
-                <ShieldCheck className="h-5 w-5 text-white" />
-             </div>
-          </div>
-          <h4 className="text-[10px] font-black mb-1 text-white uppercase tracking-[0.3em]">Zenith Active</h4>
-          <div className="text-[9px] text-teal-100 font-bold uppercase tracking-widest opacity-80">Enterprise Neural Link Established</div>
+      <div className="flex items-center gap-3 p-3 rounded-lg bg-linear-to-br from-teal-600 to-teal-800 text-white border border-teal-400/20">
+        <div className="p-2 bg-white/15 rounded-md shrink-0">
+          <ShieldCheck className="h-4 w-4 text-white" />
+        </div>
+        <div className="min-w-0">
+          <div className="text-sm font-semibold leading-tight">Zenith Pro</div>
+          <div className="text-xs text-teal-100/90 leading-tight">Plan active</div>
         </div>
       </div>
     );
@@ -252,24 +238,24 @@ export default function Sidebar() {
             </div>
 
             <div className="flex-1 overflow-y-auto py-5 custom-scrollbar no-scrollbar">
-              {!isCollapsed && <div className="px-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.25em] mb-2 mt-2 transition-opacity opacity-50">Operational</div>}
+              {!isCollapsed && <div className="px-6 text-[11px] font-semibold text-slate-500 dark:text-slate-500 uppercase tracking-wider mb-2 mt-2">Main</div>}
               <nav className="space-y-0.5">
                 {mainNav.map((item) => <NavItem key={item.name} item={item} />)}
               </nav>
 
-              {!isCollapsed && <div className="px-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.25em] mb-2 mt-6 transition-opacity opacity-50">Cloud Flow</div>}
+              {!isCollapsed && <div className="px-6 text-[11px] font-semibold text-slate-500 dark:text-slate-500 uppercase tracking-wider mb-2 mt-6">Apps</div>}
               <nav className="space-y-0.5">
                 {appsNav.map((item) => (
                   <NavItem key={item.name} item={item} />
                 ))}
               </nav>
 
-              {!isCollapsed && <div className="px-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.25em] mb-2 mt-6 transition-opacity opacity-50">Interface</div>}
+              {!isCollapsed && <div className="px-6 text-[11px] font-semibold text-slate-500 dark:text-slate-500 uppercase tracking-wider mb-2 mt-6">Components</div>}
               <nav className="space-y-0.5">
                 {componentsNav.map((item) => <NavItem key={item.name} item={item} />)}
               </nav>
 
-              {!isCollapsed && <div className="px-6 text-[10px] font-black text-slate-400 uppercase tracking-[0.25em] mb-2 mt-6 transition-opacity opacity-50">Resources</div>}
+              {!isCollapsed && <div className="px-6 text-[11px] font-semibold text-slate-500 dark:text-slate-500 uppercase tracking-wider mb-2 mt-6">Account</div>}
               <nav className="space-y-0.5">
                 {secondaryNavigation.map((item) => <NavItem key={item.name} item={item} />)}
               </nav>
@@ -279,7 +265,7 @@ export default function Sidebar() {
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-5 border-t border-slate-200 dark:border-white/5"
+                className="p-4 border-t border-slate-200 dark:border-white/5"
               >
                 {renderPremiumCard()}
               </motion.div>

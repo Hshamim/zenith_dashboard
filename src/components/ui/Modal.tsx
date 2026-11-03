@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import IconButton from './IconButton';
 
 interface ModalProps {
   isOpen: boolean;
@@ -47,12 +48,7 @@ export default function Modal({ isOpen, onClose, title, children, className }: M
           >
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
-              <button
-                onClick={onClose}
-                className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <IconButton icon={X} label="Close" onClick={onClose} />
             </div>
             <div className="p-6">
               {children}

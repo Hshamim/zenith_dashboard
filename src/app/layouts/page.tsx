@@ -50,7 +50,8 @@ export default function LayoutsPage() {
     <div className="w-full space-y-6 pb-12">
       <PageHeader 
         title="Layout Options" 
-        breadcrumbs={["Zenith", "Pages", "Layouts"]} 
+        subtitle="Choose how navigation is arranged across the dashboard."
+        breadcrumbs={["Zenith", "Components", "Layouts"]}
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -68,10 +69,10 @@ export default function LayoutsPage() {
                         <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center gap-2">
                                 <layout.icon className={cn("h-4 w-4", isActive ? "text-teal-400" : "text-teal-600")} />
-                                <h3 className="font-bold text-slate-900 dark:text-white uppercase tracking-wide text-sm">{layout.name}</h3>
+                                <h3 className="font-bold text-slate-900 dark:text-white text-sm">{layout.name}</h3>
                             </div>
                             {isActive && (
-                                <span className="text-[10px] font-bold text-teal-500 bg-teal-500/10 px-2 py-0.5 rounded uppercase tracking-wider">Active</span>
+                                <span className="text-[11px] font-semibold text-teal-600 dark:text-teal-400 bg-teal-500/10 px-2 py-0.5 rounded uppercase tracking-wider">Active</span>
                             )}
                         </div>
                         <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 flex-1 leading-relaxed">
@@ -81,15 +82,15 @@ export default function LayoutsPage() {
                         <Button 
                             onClick={() => !isActive && setLayout(layout.id as any)}
                             fullWidth
-                            variant={isActive ? "solid" : "solid"}
+                            variant={isActive ? "solid" : "outline"}
                             color={isActive ? "teal" : "slate"}
                             size="sm"
                             icon={isActive ? CheckCircle2 : undefined}
                             className={cn(
-                                isActive && "bg-teal-500 hover:bg-teal-500 cursor-default shadow-none active:scale-100"
+                                isActive && "cursor-default active:scale-100"
                             )}
                         >
-                            {isActive ? "CURRENTLY ACTIVE" : "ACTIVATE LAYOUT"}
+                            {isActive ? "Currently active" : "Activate layout"}
                         </Button>
                     </div>
                 </div>
@@ -103,7 +104,7 @@ export default function LayoutsPage() {
             <div className="h-12 w-12 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-700">
                 <Lock className="h-5 w-5 text-teal-500" />
             </div>
-            <h4 className="text-xl font-bold text-white mb-2 uppercase tracking-wider">Dynamic Configuration</h4>
+            <h4 className="text-xl font-bold text-white mb-2">Dynamic Configuration</h4>
             <p className="text-slate-400 text-sm mb-6">
                 Our layout system is fully modular. In the Pro version, you can toggle these layouts in real-time without reloading the page, using our advanced State-driven architecture.
             </p>

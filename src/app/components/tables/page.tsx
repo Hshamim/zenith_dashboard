@@ -11,6 +11,7 @@ import {
   TableCell 
 } from '@/components/ui/Table';
 import Badge from '@/components/ui/Badge';
+import IconButton from '@/components/ui/IconButton';
 import { MoreHorizontal } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -27,13 +28,14 @@ export default function TablesPage() {
     <div className="w-full space-y-8 pb-12">
       <PageHeader 
         title="Professional Tables" 
-        breadcrumbs={["Zenith", "Components", "Tables"]} 
+        subtitle="Table styles available for listing and comparing data."
+        breadcrumbs={["Zenith", "Components", "Tables"]}
       />
 
       {/* Striped Table Showcase */}
       <div className="bg-white dark:bg-[#32363b] rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-widest">Striped Variation</h4>
+          <h4 className="text-sm font-bold text-slate-900 dark:text-white">Striped Variation</h4>
         </div>
         <TableRoot>
           <TableHeader>
@@ -55,9 +57,7 @@ export default function TablesPage() {
                   </div>
                 </TableCell>
                 <TableCell className="text-right">
-                  <button className="p-1 hover:bg-slate-100 dark:hover:bg-slate-700 rounded transition-colors text-slate-400">
-                    <MoreHorizontal className="h-4 w-4" />
-                  </button>
+                  <IconButton icon={MoreHorizontal} label="Row options" size="xs" className="ml-auto" />
                 </TableCell>
               </TableRow>
             ))}
@@ -68,7 +68,7 @@ export default function TablesPage() {
       {/* Bordered Table Showcase */}
       <div className="bg-white dark:bg-[#32363b] rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800">
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-widest">Bordered Variation</h4>
+          <h4 className="text-sm font-bold text-slate-900 dark:text-white">Bordered Variation</h4>
         </div>
         <div className="p-6">
           <TableRoot className="border border-slate-200 dark:border-slate-700 rounded-lg">

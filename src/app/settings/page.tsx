@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
+import Input, { Textarea } from '@/components/ui/Input';
 
 
 import { useTheme } from 'next-themes';
@@ -53,7 +55,7 @@ export default function SettingsPage() {
       const reader = new FileReader();
       reader.onloadend = async () => {
         const base64String = reader.result as string;
-        await updateUser({ avatarUrl: base64String });
+        await updateUser({ avatar: base64String });
         showToast('Profile picture updated', 'success');
       };
       reader.readAsDataURL(file);
@@ -61,7 +63,7 @@ export default function SettingsPage() {
   };
 
   const handleRemoveAvatar = async () => {
-    await updateUser({ avatarUrl: '' });
+    await updateUser({ avatar: '' });
     localStorage.removeItem('zenith_user_avatar');
     showToast('Profile picture removed', 'success');
   };
@@ -88,19 +90,18 @@ export default function SettingsPage() {
       <PageHeader 
         title="Account Settings"
         subtitle="Manage your profile, security preferences, and dashboard settings."
-        breadcrumbs={["Zenith", "Settings", "Account"]}
+        breadcrumbs={["Zenith", "Account", "Settings"]}
+        actions={
+          <Button
+            onClick={handleSave}
+            isLoading={isSaving}
+            size="md"
+            icon={Save}
+          >
+            {isSaving ? "Saving..." : "Save Changes"}
+          </Button>
+        }
       />
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="hidden md:block" />
-        <Button 
-          onClick={handleSave}
-          isLoading={isSaving}
-          size="lg"
-          icon={Save}
-        >
-          {isSaving ? "Saving..." : "Save Changes"}
-        </Button>
-      </div>
 
       <div className="flex flex-col md:flex-row gap-6">
         {/* Sidebar Tabs */}
@@ -134,8 +135,8 @@ export default function SettingsPage() {
                 <div className="flex items-center gap-6 pb-6 border-b border-slate-100 dark:border-slate-800">
                   <div className="relative group">
                     <div className="h-24 w-24 rounded-lg bg-linear-to-br from-teal-500 to-teal-700 flex items-center justify-center text-white text-3xl font-bold shadow-xl overflow-hidden capitalize">
-                      {user?.avatarUrl ? (
-                        <img src={user.avatarUrl} alt={user.name} className="h-full w-full object-cover" />
+                      {user?.avatar ? (
+                        <img src={user.avatar ?? undefined} alt={user.name ?? ""} className="h-full w-full object-cover" />
                       ) : (
                         user?.name?.charAt(0) || 'S'
                       )}
@@ -147,12 +148,15 @@ export default function SettingsPage() {
                       className="hidden" 
                       accept="image/*" 
                     />
-                    <button 
+                    <IconButton
+                      icon={Smartphone}
+                      label="Change photo"
+                      variant="solid"
+                      color="white"
+                      size="md"
                       onClick={() => fileInputRef.current?.click()}
-                      className="absolute -bottom-2 -right-2 p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <Smartphone className="h-4 w-4 text-slate-500" />
-                    </button>
+                      className="absolute -bottom-2 -right-2 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 shadow-lg opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+                    />
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">{user?.name || 'User'} Profile</h3>
@@ -162,7 +166,7 @@ export default function SettingsPage() {
                         size="sm"
                         variant="soft"
                         color="teal"
-                        className="uppercase tracking-widest"
+                        className=""
                         onClick={() => fileInputRef.current?.click()}
                       >
                         Upload New
@@ -171,7 +175,7 @@ export default function SettingsPage() {
                         size="sm"
                         variant="ghost"
                         color="rose"
-                        className="uppercase tracking-widest"
+                        className=""
                         onClick={handleRemoveAvatar}
                       >
                         Remove
@@ -182,46 +186,42 @@ export default function SettingsPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                     <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">Full Name</label>
-                     <input 
+                     <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Full Name</label>
+                     <Input
                       ref={nameRef}
-                      type="text" 
-                      defaultValue={user?.name || ''} 
-                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all dark:text-white"
+                      type="text"
+                      defaultValue={user?.name || ''}
                      />
                   </div>
                   <div className="space-y-2">
-                     <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">Email Address</label>
-                     <input 
+                     <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Email Address</label>
+                     <Input
                       ref={emailRef}
-                      type="email" 
-                      defaultValue={user?.email || ''} 
-                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all dark:text-white"
+                      type="email"
+                      defaultValue={user?.email || ''}
                      />
                   </div>
                   <div className="space-y-2">
-                     <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">Phone Number</label>
-                     <input 
-                      type="text" 
-                      placeholder="+1 (555) 000-0000" 
-                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all dark:text-white"
+                     <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Phone Number</label>
+                     <Input
+                      type="text"
+                      placeholder="+1 (555) 000-0000"
                      />
                   </div>
                   <div className="space-y-2">
-                     <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">Location</label>
-                     <input 
-                      type="text" 
-                      defaultValue="San Francisco, CA" 
-                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all dark:text-white"
+                     <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Location</label>
+                     <Input
+                      type="text"
+                      defaultValue="San Francisco, CA"
                      />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">Bio</label>
-                  <textarea 
+                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Bio</label>
+                  <Textarea
                     rows={4}
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all dark:text-white resize-none"
+                    className="resize-none"
                     defaultValue="Lead UI/UX Designer at Zenith. Passionate about building world-class SaaS experiences."
                   />
                 </div>
@@ -238,18 +238,12 @@ export default function SettingsPage() {
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white">Change Password</h3>
                   <div className="space-y-4 max-w-md">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">Current Password</label>
-                      <input 
-                        type="password" 
-                        className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all dark:text-white"
-                      />
+                      <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Current Password</label>
+                      <Input type="password" />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-slate-500 uppercase tracking-widest">New Password</label>
-                      <input 
-                        type="password" 
-                        className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all dark:text-white"
-                      />
+                      <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">New Password</label>
+                      <Input type="password" />
                     </div>
                   </div>
                 </div>

@@ -48,8 +48,19 @@
   
   --border: 51 65 85;
   --ring: 20 184 166;
-  
+
   --header-bg: 34 38 43;
+}
+
+/* Neutralise the navy-tinted dark slates so pages match the grey sidebar,
+   header and cards (#1a1d21 / #22262b / #32363b) used throughout dark mode.
+   `:root.dark` outranks Tailwind's `:root` theme variables regardless of
+   stylesheet load order. */
+:root.dark {
+  --color-slate-700: #3a3f46;
+  --color-slate-800: #2c3036;
+  --color-slate-900: #1e2227;
+  --color-slate-950: #141619;
 }
 
 @theme {

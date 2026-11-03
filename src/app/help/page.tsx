@@ -15,6 +15,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import Button from '@/components/ui/Button';
+import Input from '@/components/ui/Input';
 
 const FAQS = [
   { q: "How do I change my workspace?", a: "Click the workspace switcher in the top left header to toggle between your organizations." },
@@ -29,32 +30,19 @@ export default function HelpPage() {
       <PageHeader 
         title="Help Center"
         subtitle="Search our knowledge base or browse categories below for assistance."
-        breadcrumbs={["Zenith", "App", "Help"]}
+        breadcrumbs={["Zenith", "Account", "Help"]}
       />
       <div className="space-y-12 w-full pb-12">
         {/* Hero Search Section */}
-        <div className="text-center space-y-4 py-8">
-           <motion.h1 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl font-black text-slate-900 dark:text-white uppercase tracking-tight"
-           >
-             How can we help?
-           </motion.h1>
-           <p className="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
-             Search our comprehensive documentation or reach out to our support team for personalized assistance.
-           </p>
-           
-           <div className="max-w-xl mx-auto relative mt-8">
-             <div className="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-teal-500/10 rounded-4xl rotate-12 blur-3xl" />
-             <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 bg-teal-500/10 rounded-4xl -rotate-12 blur-3xl" />
-             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
-             <input 
-               type="text" 
-               placeholder="Search for articles, guides, and more..."
-               className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all shadow-sm outline-none"
-             />
-           </div>
+        {/* Knowledge-base search (the page title above already says "Help Center") */}
+        <div className="py-2">
+           <Input
+             icon={Search}
+             size="lg"
+             type="text"
+             placeholder="Search for articles, guides, and more..."
+             wrapperClassName="max-w-xl"
+           />
         </div>
 
         {/* Categories Grid */}
@@ -76,10 +64,9 @@ export default function HelpPage() {
               </div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{item.title}</h3>
               <p className="text-slate-500 dark:text-slate-400 leading-relaxed mb-6">{item.desc}</p>
-              <button className="flex items-center gap-2 text-teal-600 dark:text-teal-400 font-bold group/btn">
-                Read More
-                <ChevronRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-              </button>
+              <Button variant="ghost" color="teal" size="sm" icon={ChevronRight} iconPosition="right">
+                Read more
+              </Button>
             </motion.div>
           ))}
         </div>
@@ -87,7 +74,7 @@ export default function HelpPage() {
         {/* FAQ Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 pt-8">
           <div className="space-y-6">
-             <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Frequently Asked Questions</h2>
+             <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Frequently Asked Questions</h2>
              <div className="space-y-4">
                 {FAQS.map((faq, i) => (
                   <details key={i} className="bg-white dark:bg-[#32363b] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden group">
@@ -104,7 +91,7 @@ export default function HelpPage() {
           </div>
 
           <div className="space-y-6">
-             <h2 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Tutorials & Resources</h2>
+             <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Tutorials & Resources</h2>
              <div className="grid gap-4">
                 {[
                   { title: "Advanced Dashboard Mastery", time: "12 min", type: "Video" },
@@ -119,9 +106,9 @@ export default function HelpPage() {
                        <div>
                           <p className="font-bold text-slate-900 dark:text-white">{item.title}</p>
                           <div className="flex items-center gap-3 mt-1">
-                             <span className="text-[10px] font-black uppercase text-slate-400">{item.type}</span>
+                             <span className="text-[11px] font-bold uppercase text-slate-400">{item.type}</span>
                              <div className="h-1 w-1 rounded-full bg-slate-300" />
-                             <span className="text-[10px] font-bold text-slate-500 flex items-center gap-1">
+                             <span className="text-[11px] font-bold text-slate-500 flex items-center gap-1">
                                 <Clock className="h-3 w-3" /> {item.time}
                              </span>
                           </div>
@@ -139,7 +126,7 @@ export default function HelpPage() {
             <div className="absolute top-0 right-0 p-8 opacity-10">
                <LifeBuoy className="h-64 w-64 rotate-12" />
             </div>
-            <h2 className="text-3xl font-black text-white uppercase tracking-tight">Still need help?</h2>
+            <h2 className="text-3xl font-bold text-white tracking-tight">Still need help?</h2>
             <p className="text-slate-400 max-w-xl mx-auto">
               Can't find what you're looking for? Our dedicated support team is available 24/7 to help you with any questions.
             </p>

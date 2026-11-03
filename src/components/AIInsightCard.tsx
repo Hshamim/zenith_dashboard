@@ -4,6 +4,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, TrendingUp, TrendingDown, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import Button from '@/components/ui/Button';
 
 interface AIInsightCardProps {
   title: string;
@@ -25,7 +26,7 @@ export default function AIInsightCard({
       initial={{ opacity: 0, scale: 0.9, y: 10 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       className={cn(
-        "bg-white/80 dark:bg-[#1e2227]/90 backdrop-blur-md border border-teal-500/30 rounded-lg p-5 shadow-lg shadow-teal-500/5 max-w-[280px] relative overflow-hidden group hover:border-teal-500/60 transition-all",
+        "bg-white/80 dark:bg-slate-900/90 backdrop-blur-md border border-teal-500/30 rounded-lg p-5 shadow-lg shadow-teal-500/5 max-w-[280px] relative overflow-hidden group hover:border-teal-500/60 transition-all",
         className
       )}
     >
@@ -39,7 +40,7 @@ export default function AIInsightCard({
         <div className="p-1.5 bg-teal-500/10 rounded-lg text-teal-600 dark:text-teal-400">
           <Sparkles className="h-4 w-4" />
         </div>
-        <span className="text-[10px] font-black text-teal-600 dark:text-teal-400 uppercase tracking-[0.2em]">Predictive Signal</span>
+        <span className="text-[11px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">Predictive Signal</span>
       </div>
 
       <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1.5 leading-snug">
@@ -59,15 +60,15 @@ export default function AIInsightCard({
             <ArrowRight className="h-3 w-3 text-slate-400" />
           )}
           <span className={cn(
-            "text-[10px] font-bold uppercase tracking-wider",
+            "text-[11px] font-bold uppercase tracking-wider",
             trend === 'up' ? "text-emerald-500" : trend === 'down' ? "text-rose-500" : "text-slate-400"
           )}>
             {impact || 'Stable'}
           </span>
         </div>
-        <button className="text-[10px] font-black text-teal-600 dark:text-teal-400 uppercase tracking-widest hover:translate-x-1 transition-transform flex items-center gap-1">
-          Apply <ArrowRight className="h-3 w-3" />
-        </button>
+        <Button variant="ghost" color="teal" size="xs" icon={ArrowRight} iconPosition="right">
+          Apply
+        </Button>
       </div>
 
       {/* Background Decorative Gradient */}

@@ -163,7 +163,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
             transition={{ type: "spring", duration: 0.3, bounce: 0.1 }}
             className="fixed top-[20%] left-1/2 -translate-x-1/2 z-101 w-full max-w-[560px] mx-auto"
           >
-            <div className="bg-white dark:bg-[#1e2227] border border-slate-200 dark:border-slate-700/80 rounded-lg shadow-2xl shadow-black/30 overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-lg shadow-2xl shadow-black/30 overflow-hidden">
               {/* Search Header */}
               <div className="flex items-center gap-3 px-5 border-b border-slate-100 dark:border-slate-800">
                 <Search className="h-5 w-5 text-slate-400 shrink-0" />
@@ -176,7 +176,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                   placeholder="Type a command or search..."
                   className="flex-1 bg-transparent text-[15px] text-slate-900 dark:text-white py-4 focus:outline-none placeholder:text-slate-400"
                 />
-                <kbd className="hidden sm:inline-flex h-6 select-none items-center gap-1 rounded border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 px-2 font-mono text-[10px] font-medium text-slate-400">
+                <kbd className="hidden sm:inline-flex h-6 select-none items-center gap-1 rounded border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 px-2 font-mono text-[11px] font-medium text-slate-400">
                   ESC
                 </kbd>
               </div>
@@ -191,7 +191,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                 ) : (
                   Object.entries(groupedCommands).map(([category, items]) => (
                     <div key={category}>
-                      <p className="px-5 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">
+                      <p className="px-5 py-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                         {category}
                       </p>
                       {items.map(cmd => {
@@ -249,7 +249,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
 
               {/* Footer */}
               <div className="flex items-center justify-between px-5 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                <div className="flex items-center gap-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                <div className="flex items-center gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                   <span className="flex items-center gap-1">
                     <ArrowUp className="h-3 w-3" />
                     <ArrowDown className="h-3 w-3" />
@@ -260,9 +260,9 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                     Open
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-400">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400">
                   <Command className="h-3 w-3" />
-                  <span className="uppercase tracking-widest">Zenith Command Center</span>
+                  <span className="uppercase tracking-wider">Zenith Command Center</span>
                 </div>
               </div>
             </div>

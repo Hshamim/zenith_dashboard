@@ -32,6 +32,7 @@ import { useLayout } from './LayoutProvider';
 import { useAuth } from './AuthProvider';
 import { premiumVariants } from '@/lib/animations';
 import Button from './ui/Button';
+import IconButton from './ui/IconButton';
 import CommandPalette from './CommandPalette';
 import { useToast } from './ui/Toast';
 import { mainNav, componentsNav, pagesNav } from './Sidebar';
@@ -143,7 +144,7 @@ export default function Header() {
       <Link
         href={item.href}
         className={cn(
-          "flex items-center gap-2 px-3 py-1.5 text-[13px] font-bold transition-all group rounded uppercase tracking-wider",
+          "flex items-center gap-2 px-3 py-1.5 text-[13px] font-bold transition-all group rounded",
           isActive 
             ? "text-teal-400 bg-teal-500/10" 
             : "text-slate-400 hover:text-white"
@@ -212,7 +213,7 @@ export default function Header() {
                 <span className="text-[12px] font-bold text-white leading-none mb-0.5 max-w-[100px] truncate">
                   {currentWorkspace?.name || 'Workspace'}
                 </span>
-                <span className="text-[9px] font-semibold text-slate-400 uppercase tracking-widest leading-none">
+                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider leading-none">
                   {currentWorkspace?.role || 'Role'}
                 </span>
               </div>
@@ -234,7 +235,7 @@ export default function Header() {
                     className="absolute left-0 mt-3 w-72 bg-white dark:bg-[#32363b] border border-slate-200 dark:border-slate-700 rounded-lg shadow-2xl z-50 overflow-hidden"
                   >
                     <div className="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
-                      <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Workspace Switcher</p>
+                      <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Workspace Switcher</p>
                     </div>
                     <div className="p-2 space-y-1">
                       {user?.workspaces?.map((ws: any) => (
@@ -256,7 +257,7 @@ export default function Header() {
                               "h-10 w-10 rounded-lg flex items-center justify-center shrink-0 transition-transform group-hover:scale-110",
                               currentWorkspace?.id === ws.id ? "bg-teal-500/20 text-teal-600 dark:text-teal-400" : "bg-slate-100 dark:bg-slate-800"
                            )}>
-                             <span className="text-xs font-black uppercase tracking-tighter">{ws.name.substring(0, 2)}</span>
+                             <span className="text-xs font-bold uppercase tracking-tight">{ws.name.substring(0, 2)}</span>
                            </div>
                            <div className="flex-1 min-w-0">
                              <span className="text-[13px] font-bold block truncate leading-tight">{ws.name}</span>
@@ -271,7 +272,7 @@ export default function Header() {
                       ))}
                     </div>
                     <div className="p-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20">
-                       <button onClick={() => { setShowWorkspaceDropdown(false); router.push('/settings'); }} className="w-full py-2.5 text-center text-[11px] font-bold text-teal-600 dark:text-teal-400 hover:bg-teal-500/10 rounded-md transition-all uppercase tracking-widest border border-dashed border-teal-500/30">
+                       <button onClick={() => { setShowWorkspaceDropdown(false); router.push('/settings'); }} className="w-full py-2.5 text-center text-[11px] font-bold text-teal-600 dark:text-teal-400 hover:bg-teal-500/10 rounded-md transition-all uppercase tracking-wider border border-dashed border-teal-500/30">
                           + Add Workspace
                        </button>
                     </div>
@@ -291,7 +292,7 @@ export default function Header() {
               Search anything...
             </div>
             <div className="absolute right-3 flex items-center gap-1 pointer-events-none">
-              <kbd className="hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border border-slate-600 bg-slate-700/50 px-1.5 font-mono text-[10px] font-medium text-slate-400 opacity-100 uppercase">
+              <kbd className="hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border border-slate-600 bg-slate-700/50 px-1.5 font-mono text-[11px] font-medium text-slate-400 opacity-100 uppercase">
                 <span className="text-xs">⌘</span>K
               </kbd>
             </div>
@@ -315,9 +316,7 @@ export default function Header() {
           </div>
 
           {/* Search Icon (Mobile Only) */}
-          <button className="lg:hidden p-2 text-slate-400 hover:text-white rounded transition-colors">
-            <Search className="h-5.5 w-5.5" />
-          </button>
+          <IconButton icon={Search} label="Search" color="white" size="md" className="lg:hidden" />
 
           {/* Language Flag (USA) */}
           <div className="hidden sm:block">
@@ -344,7 +343,7 @@ export default function Header() {
               )}
             >
               {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 h-4 w-4 bg-rose-500 text-[9px] font-black text-white flex items-center justify-center rounded-full border-2 border-[#22262b] shadow-sm">
+                <span className="absolute -top-0.5 -right-0.5 h-4 w-4 bg-rose-500 text-[11px] font-bold text-white flex items-center justify-center rounded-full border-2 border-[#22262b] shadow-sm">
                   {unreadCount}
                 </span>
               )}
@@ -365,20 +364,17 @@ export default function Header() {
                   >
                     <div className="p-4 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-bold text-sm text-slate-900 dark:text-white uppercase tracking-wider">Notifications</h3>
+                        <h3 className="font-bold text-sm text-slate-900 dark:text-white">Notifications</h3>
                         {unreadCount > 0 && (
-                          <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-[10px] font-bold text-white leading-none">
+                          <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-[11px] font-bold text-white leading-none">
                             {unreadCount}
                           </span>
                         )}
                       </div>
                       {unreadCount > 0 && (
-                        <button 
-                          onClick={markAllAsRead}
-                          className="text-[11px] font-bold text-teal-600 hover:text-teal-700 hover:underline transition-colors uppercase tracking-tight"
-                        >
+                        <Button variant="ghost" color="teal" size="xs" onClick={markAllAsRead}>
                           Mark all as read
-                        </button>
+                        </Button>
                       )}
                     </div>
                     <div className="max-h-[400px] overflow-y-auto custom-scrollbar">
@@ -417,7 +413,7 @@ export default function Header() {
                                     <h4 className="text-[13px] font-bold text-slate-900 dark:text-white truncate">
                                       {n.title}
                                     </h4>
-                                    <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500 whitespace-nowrap shrink-0">
+                                    <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 whitespace-nowrap shrink-0">
                                       {n.time}
                                     </span>
                                   </div>
@@ -426,13 +422,14 @@ export default function Header() {
                                   </p>
                                 </div>
                                 <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 z-10">
-                                  <button 
+                                  <IconButton
+                                    icon={X}
+                                    label="Remove notification"
+                                    size="xs"
+                                    color="rose"
                                     onClick={(e) => { e.stopPropagation(); removeNotification(n.id); }}
-                                    className="p-1.5 bg-white dark:bg-[#32363b] shadow-lg border border-slate-200 dark:border-slate-700 rounded-lg text-slate-400 hover:text-rose-500 transition-colors"
-                                    title="Remove"
-                                  >
-                                    <X className="h-3.5 w-3.5" />
-                                  </button>
+                                    className="bg-white dark:bg-[#32363b] shadow-lg border border-slate-200 dark:border-slate-700"
+                                  />
                                 </div>
                               </div>
                             </motion.div>
@@ -457,19 +454,15 @@ export default function Header() {
                     <div className="p-3 bg-slate-50 dark:bg-slate-700/30 border-t border-slate-100 dark:border-slate-800 flex gap-2">
                       <Link 
                         href="/notifications" 
-                        className="flex-1 py-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 hover:bg-teal-500/10 rounded-lg transition-all uppercase tracking-widest border border-teal-500/20 text-center"
+                        className="flex-1 py-2 text-[11px] font-bold text-teal-600 dark:text-teal-400 hover:bg-teal-500/10 rounded-lg transition-all uppercase tracking-wider border border-teal-500/20 text-center"
                         onClick={() => setShowNotifications(false)}
                       >
                         View all notifications
                       </Link>
                       {notifications.length > 0 && (
-                        <button 
-                          onClick={clearAll}
-                          className="px-3 py-2 text-[11px] font-bold text-slate-500 hover:bg-rose-500/10 hover:text-rose-500 rounded-lg transition-all uppercase tracking-wide flex items-center gap-1.5"
-                        >
-                          <Trash2 className="h-3 w-3" />
-                          Clear All
-                        </button>
+                        <Button variant="ghost" color="rose" size="xs" icon={Trash2} onClick={clearAll}>
+                          Clear all
+                        </Button>
                       )}
                     </div>
                   </motion.div>
@@ -500,8 +493,8 @@ export default function Header() {
             >
               <div className="relative">
                 <div className="h-9 w-9 rounded-full bg-slate-700 flex items-center justify-center overflow-hidden border border-slate-600 group-hover:border-teal-500/50 transition-colors shadow-inner">
-                   {user?.avatarUrl ? (
-                     <img src={user.avatarUrl} alt={user.name} className="h-full w-full object-cover" />
+                   {user?.avatar ? (
+                     <img src={user.avatar ?? undefined} alt={user.name ?? ""} className="h-full w-full object-cover" />
                    ) : (
                      <User className="h-5 w-5 text-slate-300 group-hover:text-teal-400 transition-colors" />
                    )}
@@ -540,20 +533,20 @@ export default function Header() {
                       </div>
                       <div className="flex items-center gap-4 relative z-10">
                         <div className="h-12 w-12 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-600 dark:text-teal-400 border border-teal-500/20 overflow-hidden">
-                           {user?.avatarUrl ? (
-                             <img src={user.avatarUrl} alt={user.name} className="h-full w-full object-cover" />
+                           {user?.avatar ? (
+                             <img src={user.avatar ?? undefined} alt={user.name ?? ""} className="h-full w-full object-cover" />
                            ) : (
                              <User className="h-6 w-6" />
                            )}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-black text-slate-900 dark:text-white truncate uppercase tracking-tight">
+                          <p className="text-sm font-bold text-slate-900 dark:text-white truncate tracking-tight">
                             {user?.name || 'Guest User'}
                           </p>
                           <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate mb-1">
                             {user?.email || 'admin@zenith.engine'}
                           </p>
-                          <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 text-[9px] uppercase font-black tracking-widest leading-none border border-emerald-500/20">
+                          <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 text-[11px] uppercase font-bold tracking-wider leading-none border border-emerald-500/20">
                             {user?.role || 'Executive'}
                           </span>
                         </div>
@@ -563,7 +556,7 @@ export default function Header() {
                     {/* Menu Items */}
                     <div className="py-2.5">
                       <div className="px-4 py-1.5">
-                        <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.15em]">Personal</p>
+                        <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Personal</p>
                       </div>
                       <Link 
                         href="/profile"
@@ -575,7 +568,7 @@ export default function Header() {
                         </div>
                         <div>
                           <p className="text-[13px] font-bold">My Profile</p>
-                          <p className="text-[10px] text-slate-500">View personal details</p>
+                          <p className="text-[11px] text-slate-500">View personal details</p>
                         </div>
                       </Link>
                       <Link 
@@ -588,14 +581,14 @@ export default function Header() {
                         </div>
                         <div>
                           <p className="text-[13px] font-bold">Account Settings</p>
-                          <p className="text-[10px] text-slate-500">Security and preferences</p>
+                          <p className="text-[11px] text-slate-500">Security and preferences</p>
                         </div>
                       </Link>
                       
                       <div className="h-px bg-slate-100 dark:bg-slate-800/80 my-2 mx-4" />
                       
                       <div className="px-4 py-1.5">
-                        <p className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.15em]">Security</p>
+                        <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Security</p>
                       </div>
                       <button className="w-full px-4 py-2 text-left flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 group/item">
                         <div className="h-8 w-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center opacity-70 group-hover/item:opacity-100">
@@ -603,7 +596,7 @@ export default function Header() {
                         </div>
                         <div>
                           <p className="text-[13px] font-bold">Lock Screen</p>
-                          <p className="text-[10px] text-slate-500">Protect your session</p>
+                          <p className="text-[11px] text-slate-500">Protect your session</p>
                         </div>
                       </button>
 
@@ -620,8 +613,8 @@ export default function Header() {
                           <LogOut className="h-5 w-5" />
                         </div>
                         <div className="flex-1">
-                          <p className="text-[14px] font-black uppercase tracking-wider">Logout System</p>
-                          <p className="text-[10px] text-rose-500/70 font-bold uppercase tracking-widest">End Current Session</p>
+                          <p className="text-[14px] font-bold">Logout System</p>
+                          <p className="text-[11px] text-rose-500/70 font-bold uppercase tracking-wider">End Current Session</p>
                         </div>
                         <ChevronRight className="h-4 w-4 opacity-0 group-hover/logout:opacity-100 group-hover/logout:translate-x-1 transition-all" />
                       </button>

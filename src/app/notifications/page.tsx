@@ -16,6 +16,8 @@ import {
 import { cn } from '@/lib/utils';
 import PageHeader from '@/components/PageHeader';
 import Button from '@/components/ui/Button';
+import IconButton from '@/components/ui/IconButton';
+import Input from '@/components/ui/Input';
 import Modal from '@/components/ui/Modal';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
@@ -111,18 +113,18 @@ export default function NotificationsPage() {
   };
 
   return (
-    <div className="w-full px-6 lg:px-10 pb-20">
+    <div className="w-full pb-20">
       <PageHeader 
         title="Notifications" 
         subtitle="Stay updated with the latest system events and alerts."
-        breadcrumbs={["Zenith", "App", "Notifications"]} 
+        breadcrumbs={["Zenith", "Account", "Notifications"]} 
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Left: Filters & Sidebar */}
         <div className="lg:col-span-1 space-y-6">
           <div className="bg-white dark:bg-[#32363b] rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
-            <h3 className="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mb-6">Filter by Type</h3>
+            <h3 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-6">Filter by Type</h3>
             <div className="space-y-2">
               {[
                 { id: 'all', label: 'All Notifications', icon: Bell, count: notifications.length },
@@ -145,7 +147,7 @@ export default function NotificationsPage() {
                   </div>
                   {item.count > 0 && (
                     <span className={cn(
-                        "px-2 py-0.5 rounded-full text-[10px] font-black leading-none",
+                        "px-2 py-0.5 rounded-full text-[11px] font-bold leading-none",
                         filter === item.id ? "bg-teal-500/20" : "bg-slate-100 dark:bg-slate-800"
                     )}>
                         {item.count}
@@ -161,7 +163,7 @@ export default function NotificationsPage() {
             <p className="text-xs text-white/80 leading-relaxed mb-4">
               Configure how you want to receive alerts and system updates.
             </p>
-            <Button variant="solid" size="xs" color="white" className="w-full text-teal-600 uppercase font-black tracking-widest text-[10px]">
+            <Button variant="solid" size="xs" color="white" className="w-full text-teal-600">
               Open Settings
             </Button>
           </div>
@@ -170,16 +172,14 @@ export default function NotificationsPage() {
         {/* Right: Notifications List */}
         <div className="lg:col-span-3 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#32363b] p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-              <input 
-                type="text" 
-                placeholder="Search notifications..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 transition-all font-medium"
-              />
-            </div>
+            <Input
+              icon={Search}
+              wrapperClassName="flex-1"
+              type="text"
+              placeholder="Search notifications..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
             <div className="flex items-center gap-2">
                 <Button variant="soft" color="teal" size="xs" onClick={markAllAsRead} className="whitespace-nowrap">
                    Mark All Read
@@ -238,24 +238,21 @@ export default function NotificationsPage() {
                             {n.title}
                           </h3>
                           <div className="flex items-center gap-3 shrink-0">
-                            <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-tighter">
-                                {n.date} • {n.time}
+                            <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-tight">
+                                {n.time}
                             </span>
                             <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                                <button 
+                                <IconButton
+                                    icon={n.read ? Info : Check}
+                                    label={n.read ? "Mark as unread" : "Mark as read"}
                                     onClick={() => toggleRead(n.id)}
-                                    className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-400 hover:text-teal-500 transition-colors"
-                                    title={n.read ? "Mark as unread" : "Mark as read"}
-                                >
-                                    {n.read ? <Info className="h-4 w-4" /> : <Check className="h-4 w-4" />}
-                                </button>
-                                <button 
+                                />
+                                <IconButton
+                                    icon={Trash2}
+                                    label="Delete notification"
+                                    color="rose"
                                     onClick={() => removeNotification(n.id)}
-                                    className="p-1.5 hover:bg-rose-500/10 rounded-lg text-slate-400 hover:text-rose-500 transition-colors"
-                                    title="Delete"
-                                >
-                                    <Trash2 className="h-4 w-4" />
-                                </button>
+                                />
                             </div>
                           </div>
                         </div>
@@ -278,7 +275,7 @@ export default function NotificationsPage() {
                   <div className="h-20 w-20 bg-slate-50 dark:bg-slate-900/50 rounded-full flex items-center justify-center mx-auto mb-6">
                     <Bell className="h-10 w-10 text-slate-300 dark:text-slate-700" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 uppercase tracking-wider">All Clear!</h3>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">All Clear!</h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs mx-auto mb-8 font-medium">
                     You've addressed all your notifications. Why not take a break or check your team performance?
                   </p>
@@ -316,9 +313,7 @@ export default function NotificationsPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <h4 className="text-lg font-bold text-slate-900 dark:text-white leading-tight mb-1">{selectedNotification.title}</h4>
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest">
-                  <span>{selectedNotification.date}</span>
-                  <span>•</span>
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider">
                   <span>{selectedNotification.time}</span>
                 </div>
               </div>
@@ -335,7 +330,7 @@ export default function NotificationsPage() {
                 variant="solid" 
                 color="teal" 
                 onClick={() => setIsModalOpen(false)}
-                className="w-full sm:w-auto px-10 uppercase font-black tracking-widest text-xs"
+                className="w-full sm:w-auto px-10"
               >
                 Close
               </Button>

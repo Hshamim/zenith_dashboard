@@ -9,7 +9,10 @@ import Header from './Header';
 import TopLoader from './TopLoader';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
-import UpgradeModal from './billing/UpgradeModal';
+import dynamic from 'next/dynamic';
+
+// PayPal SDK + modal code is only needed once someone clicks "Upgrade".
+const UpgradeModal = dynamic(() => import('./billing/UpgradeModal'), { ssr: false });
 
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
   const { layout } = useLayout();
@@ -91,17 +94,19 @@ export default function DashboardShell({ children }: { children: React.ReactNode
                   <div className="h-2 w-2 bg-teal-500 rounded-full animate-pulse" />
                 </div>
               </div>
-              <h2 className="text-xl font-bold text-white mb-2 uppercase tracking-[0.2em]">Switching Context</h2>
+              <h2 className="text-xl font-bold text-white mb-2">Switching Context</h2>
               <p className="text-slate-400 text-sm font-medium animate-pulse">Synchronizing workspace data...</p>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
       
-      <UpgradeModal 
-        isOpen={!!isUpgradeModalOpen} 
-        onClose={() => setUpgradeModalOpen(false)} 
-      />
+      {isUpgradeModalOpen && (
+        <UpgradeModal 
+          isOpen 
+          onClose={() => setUpgradeModalOpen(false)} 
+        />
+      )}
     </div>
   );
 }

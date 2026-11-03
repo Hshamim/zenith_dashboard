@@ -7,6 +7,8 @@ import { MoreVertical, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Button from '@/components/ui/Button';
 import Select from '@/components/ui/Select';
+import IconButton from '@/components/ui/IconButton';
+import Input from '@/components/ui/Input';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/Table';
 
 export default function TransactionTable() {
@@ -55,15 +57,14 @@ export default function TransactionTable() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1 max-w-md">
-            <input 
-              type="text" 
-              placeholder="Search customers..." 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm rounded-md py-2 px-3 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/50"
-            />
-          </div>
+          <Input
+            type="text"
+            size="sm"
+            placeholder="Search customers..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            wrapperClassName="relative flex-1 max-w-md"
+          />
           <Select 
             value={statusFilter}
             onChange={setStatusFilter}
@@ -100,7 +101,7 @@ export default function TransactionTable() {
               <TableRow key={tx.id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-[10px] font-bold text-teal-600">
+                    <div className="h-8 w-8 rounded bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-[11px] font-bold text-teal-600">
                       {tx.customer.split(' ').map(n => n[0]).join('')}
                     </div>
                     <div>
@@ -114,7 +115,7 @@ export default function TransactionTable() {
                 </TableCell>
                 <TableCell>
                   <span className={cn(
-                    "px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-widest",
+                    "px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider",
                     tx.status === 'Completed' ? "bg-emerald-500/10 text-emerald-600" :
                     tx.status === 'Pending' ? "bg-amber-500/10 text-amber-600" :
                     "bg-slate-500/10 text-slate-500"
@@ -126,12 +127,11 @@ export default function TransactionTable() {
                   {tx.date}
                 </TableCell>
                 <TableCell className="text-right">
-                  <button 
+                  <IconButton
+                    icon={MoreVertical}
+                    label="Transaction options"
                     onClick={() => console.log(`Options for transaction ${tx.id}`)}
-                    className="p-1.5 text-slate-400 hover:text-teal-600 transition-colors"
-                  >
-                    <MoreVertical className="h-4 w-4" />
-                  </button>
+                  />
                 </TableCell>
               </TableRow>
             ))

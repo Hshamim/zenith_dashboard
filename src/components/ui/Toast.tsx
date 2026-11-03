@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, AlertCircle, X, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import IconButton from './IconButton';
 
 type ToastType = 'success' | 'error' | 'info';
 
@@ -58,12 +59,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               
               <p className="text-sm font-bold flex-1">{toast.message}</p>
               
-              <button 
-                onClick={() => removeToast(toast.id)}
-                className="p-1 hover:bg-black/5 dark:hover:bg-white/5 rounded-full transition-colors"
-              >
-                <X className="h-4 w-4 opacity-50" />
-              </button>
+              <IconButton icon={X} label="Dismiss notification" size="xs" onClick={() => removeToast(toast.id)} />
             </motion.div>
           ))}
         </AnimatePresence>

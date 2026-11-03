@@ -62,7 +62,7 @@ const activityFeed = [
     type: 'ai',
     icon: Zap,
     title: 'Neutral Core Training Sync',
-    description: 'Neural core batch #842 synchronized successfully.',
+    description: 'Nightly data sync #842 completed successfully.',
     time: '2m ago',
     color: 'emerald',
   },
@@ -99,7 +99,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-[#1e2227] border border-slate-700 rounded-lg px-4 py-3 shadow-xl">
-        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">{label}</p>
+        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">{label}</p>
         <div className="space-y-1">
           <p className="text-sm font-bold text-teal-400">
             Revenue: ${payload[0].value.toLocaleString()}
@@ -162,19 +162,17 @@ export default function Home() {
       <PageHeader 
         title="Dashboard Overview" 
         subtitle={`Welcome back, ${user?.name || 'User'}. Here's what's happening with your store today.`}
-        breadcrumbs={["Zenith", "Dashboard"]} 
-      />
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Button 
+        breadcrumbs={["Zenith", "Dashboard"]}
+        actions={
+          <Button
             size="md"
             icon={ArrowUpRight}
             iconPosition="right"
           >
             Download Report
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Stats Grid */}
       <motion.div 
@@ -218,7 +216,7 @@ export default function Home() {
         <div className="xl:col-span-2 space-y-8">
           {/* Interactive Revenue Chart (Recharts) */}
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="p-8 bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden group"
@@ -231,11 +229,11 @@ export default function Home() {
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-2">
                   <div className="h-2 w-2 rounded-full bg-teal-600" />
-                  <span className="text-[10px] font-bold text-slate-500 uppercase">Revenue</span>
+                  <span className="text-[11px] font-bold text-slate-500 uppercase">Revenue</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="h-2 w-2 rounded-full bg-slate-400" />
-                  <span className="text-[10px] font-bold text-slate-500 uppercase">Target</span>
+                  <span className="text-[11px] font-bold text-slate-500 uppercase">Target</span>
                 </div>
                 <span className="flex items-center gap-1 text-teal-500 text-sm font-bold">
                   <ArrowUpRight className="h-4 w-4" /> 24%
@@ -308,26 +306,24 @@ export default function Home() {
                   )}
                 </AreaChart>
               </ResponsiveContainer>
-
-              {/* AI Insight Overlay */}
-              <div className="absolute top-0 right-4 z-10 hidden xl:block pointer-events-none">
-                <AIInsightCard 
-                  title={marketingSpend > 0 || retentionRate > 0 || upsellVelocity > 0 ? "Strategic Forecast" : "Revenue Flash"}
-                  description={marketingSpend > 0 || retentionRate > 0 || upsellVelocity > 0 
-                    ? `Simulated strategy projected to lift revenue by $${((simulatedRevenueData[5].simulated - 128430)).toLocaleString()}/mo.`
-                    : "Predicted +32% growth for Q1 based on current customer expansion trends."
-                  }
-                  trend="up"
-                  impact="High ROI"
-                  className="pointer-events-auto"
-                />
-              </div>
             </div>
+
+            {/* AI Insight — sits below the chart so it never hides data */}
+            <AIInsightCard
+              title={marketingSpend > 0 || retentionRate > 0 || upsellVelocity > 0 ? "Strategic Forecast" : "Revenue Flash"}
+              description={marketingSpend > 0 || retentionRate > 0 || upsellVelocity > 0
+                ? `Simulated strategy projected to lift revenue by $${((simulatedRevenueData[5].simulated - 128430)).toLocaleString()}/mo.`
+                : "Predicted +32% growth for Q1 based on current customer expansion trends."
+              }
+              trend="up"
+              impact="High ROI"
+              className="mt-6 max-w-none shadow-none"
+            />
           </motion.div>
 
           {/* Zenith Predictive Engine */}
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
             className="bg-white dark:bg-[#32363b] rounded border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden group"
@@ -343,7 +339,7 @@ export default function Home() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black text-teal-600 dark:text-teal-400 uppercase tracking-[0.2em]">Zenith Predictive Engine</span>
+                    <span className="text-[11px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">Zenith Predictive Engine</span>
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500" />
@@ -360,15 +356,15 @@ export default function Home() {
                   className="bg-slate-50 dark:bg-slate-900/40 p-5 rounded border border-slate-100 dark:border-slate-800/50 hover:border-teal-500/30 transition-all group/card cursor-pointer relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">MRR Forecast</span>
+                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">MRR Forecast</span>
                     <TrendingUp className="h-4 w-4 text-teal-500" />
                   </div>
                   <div className="flex items-baseline gap-1 mb-1">
-                    <h4 className="text-2xl font-black text-teal-600 dark:text-white">{stats.mrrForecast}</h4>
+                    <h4 className="text-2xl font-bold text-teal-600 dark:text-white">{stats.mrrForecast}</h4>
                     <span className="text-xs text-teal-500 font-bold">{stats.mrrGrowth}</span>
                   </div>
                   <p className="text-[11px] text-slate-500">3-month projection based on current expansion rate</p>
-                  <div className="mt-4 h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+                  <div className="mt-4 h-1 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: `${stats.confidence.mrr}%` }}
@@ -377,7 +373,7 @@ export default function Home() {
                     />
                   </div>
                   <div className="flex items-center justify-between mt-1.5 ">
-                    <p className="text-[10px] text-slate-600 font-medium">{stats.confidence.mrr}% confidence</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{stats.confidence.mrr}% confidence</p>
                     <ChevronRight className="h-3 w-3 text-slate-400 opacity-0 group-hover/card:opacity-100 transition-opacity" />
                   </div>
                 </div>
@@ -388,15 +384,15 @@ export default function Home() {
                   className="bg-slate-50 dark:bg-slate-900/40 p-5 rounded border border-slate-100 dark:border-slate-800/50 hover:border-rose-500/30 transition-all group/card cursor-pointer relative"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Churn Risk</span>
+                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Churn Risk</span>
                     <Shield className="h-4 w-4 text-rose-400" />
                   </div>
                   <div className="flex items-baseline gap-1 mb-1">
-                    <h4 className="text-2xl font-black text-slate-900 dark:text-white">{stats.churnRate}</h4>
+                    <h4 className="text-2xl font-bold text-slate-900 dark:text-white">{stats.churnRate}</h4>
                     <span className="text-xs text-teal-500 font-bold">{stats.churnTrend}</span>
                   </div>
                   <p className="text-[11px] text-slate-500">EU segment at elevated risk — {stats.actionableItems.filter(i => i.type === 'churn').length} accounts flagged</p>
-                  <div className="mt-4 h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+                  <div className="mt-4 h-1 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: `${stats.confidence.churn}%` }}
@@ -405,7 +401,7 @@ export default function Home() {
                     />
                   </div>
                   <div className="flex items-center justify-between mt-1.5 ">
-                    <p className="text-[10px] text-slate-600 font-medium">{stats.confidence.churn}% confidence</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{stats.confidence.churn}% confidence</p>
                     <ChevronRight className="h-3 w-3 text-slate-400 opacity-0 group-hover/card:opacity-100 transition-opacity" />
                   </div>
                 </div>
@@ -416,15 +412,15 @@ export default function Home() {
                   className="bg-slate-50 dark:bg-slate-900/40 p-5 rounded border border-slate-100 dark:border-slate-800/50 hover:border-indigo-500/30 transition-all group/card cursor-pointer relative"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Expansion</span>
+                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Expansion</span>
                     <TrendingUp className="h-4 w-4 text-indigo-400" />
                   </div>
                   <div className="flex items-baseline gap-1 mb-1">
-                    <h4 className="text-2xl font-black text-teal-600 dark:text-white">+{stats.expansionSeats}</h4>
+                    <h4 className="text-2xl font-bold text-teal-600 dark:text-white">+{stats.expansionSeats}</h4>
                     <span className="text-xs text-teal-500 font-bold">users</span>
                   </div>
                   <p className="text-[11px] text-slate-500">Predicted net new seats from high-usage accounts Q2</p>
-                  <div className="mt-4 h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+                  <div className="mt-4 h-1 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: `${stats.confidence.expansion}%` }}
@@ -433,7 +429,7 @@ export default function Home() {
                     />
                   </div>
                   <div className="flex items-center justify-between mt-1.5 ">
-                    <p className="text-[10px] text-slate-600 font-medium">{stats.confidence.expansion}% confidence</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{stats.confidence.expansion}% confidence</p>
                     <ChevronRight className="h-3 w-3 text-slate-400 opacity-0 group-hover/card:opacity-100 transition-opacity" />
                   </div>
                 </div>
@@ -443,7 +439,7 @@ export default function Home() {
                 <p className="text-xs text-slate-400 font-medium">
                   <span className="text-teal-600 dark:text-teal-400 font-bold">Recommendation:</span> {recommendation}
                 </p>
-                <Button variant="ghost" color="white" size="xs" className="text-[9px] font-black tracking-widest uppercase shrink-0 ml-4">
+                <Button variant="ghost" color="white" size="xs" className="shrink-0 ml-4">
                   View Full Report
                 </Button>
               </div>
@@ -468,7 +464,7 @@ export default function Home() {
         <div className="space-y-6">
           {user?.subscription === 'pro' || user?.subscription === 'enterprise' ? (
             <motion.div 
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               className="p-6 bg-linear-to-br from-emerald-600 via-teal-700 to-teal-900 rounded-xl text-white shadow-2xl relative overflow-hidden border border-white/10 group"
             >
@@ -485,22 +481,22 @@ export default function Home() {
                     <CheckCircle2 className="h-6 w-6 text-white" />
                   </div>
                   <div className="flex flex-col items-end">
-                    <span className="px-3 py-1.5 rounded-full bg-emerald-400 text-emerald-950 text-[9.5px] font-black uppercase tracking-widest shadow-sm leading-none">
+                    <span className="px-3 py-1.5 rounded-full bg-emerald-400 text-emerald-950 text-[11px] font-bold uppercase tracking-wider shadow-sm leading-none">
                       {user?.subscription} plan
                     </span>
-                    <span className="text-[10px] text-teal-100 font-bold mt-1.5 opacity-80 uppercase tracking-tighter">Plan Active</span>
+                    <span className="text-[11px] text-teal-100 font-bold mt-1.5 opacity-80 uppercase tracking-tight">Plan Active</span>
                   </div>
                 </div>
                 
-                <h3 className="text-xl font-black text-white tracking-tight leading-none uppercase italic italic-none">Zenith {user?.subscription}</h3>
+                <h3 className="text-xl font-bold text-white tracking-tight leading-none">Zenith <span className="capitalize">{user?.subscription}</span></h3>
                 <p className="text-teal-50 text-xs mt-3 font-medium opacity-90 leading-relaxed">
-                  Your strategic engine is fully operational. Next billing cycle: <span className="font-bold border-b border-white/30">April 26, 2026</span>.
+                  All Pro features are active. Next billing date: <span className="font-bold border-b border-white/30">{new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>.
                 </p>
                 
                 <div className="mt-6 p-4 bg-white/10 backdrop-blur-sm rounded-xl border border-white/10">
                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-[10px] text-teal-50 font-bold uppercase tracking-wider">Storage Usage</span>
-                      <span className="text-[10px] text-white font-black italic">12.4 GB / 50 GB</span>
+                      <span className="text-[11px] text-teal-50 font-bold uppercase tracking-wider">Storage Usage</span>
+                      <span className="text-[11px] text-white font-bold italic">12.4 GB / 50 GB</span>
                    </div>
                    <div className="h-2 w-full bg-black/20 rounded-full overflow-hidden">
                       <motion.div 
@@ -510,7 +506,7 @@ export default function Home() {
                         className="h-full bg-white rounded-full shadow-[0_0_15px_rgba(255,255,255,0.5)]" 
                       />
                    </div>
-                   <p className="text-[9px] text-teal-200 mt-2 font-bold uppercase tracking-widest text-center">Optimized for high velocity</p>
+                   <p className="text-[11px] text-teal-200 mt-2 font-bold uppercase tracking-wider text-center">Optimized for high velocity</p>
                 </div>
 
                 <Link href="/billing" className="block mt-6 cursor-pointer">
@@ -539,8 +535,8 @@ export default function Home() {
                     <Zap className="h-5 w-5 text-teal-400 fill-teal-400/20" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-black text-white tracking-tight leading-none">Quick Launch</h3>
-                    <p className="text-[10px] text-teal-400 font-bold uppercase tracking-[0.2em] mt-1">Operational Goals</p>
+                    <h3 className="text-lg font-bold text-white tracking-tight leading-none">Quick Launch</h3>
+                    <p className="text-[11px] text-teal-400 font-bold uppercase tracking-wider mt-1">Operational Goals</p>
                   </div>
                 </div>
                 
@@ -556,7 +552,7 @@ export default function Home() {
                       </div>
                       <div className="flex-1">
                         <p className="text-[11px] font-bold text-white leading-none">{step.title}</p>
-                        <p className="text-[9px] text-slate-500 mt-1 uppercase tracking-tighter">{step.desc}</p>
+                        <p className="text-[11px] text-slate-500 mt-1 uppercase tracking-tight">{step.desc}</p>
                       </div>
                       <ChevronRight className="h-3 w-3 text-slate-600 group-hover/step:text-teal-400 transform group-hover/step:translate-x-0.5 transition-all" />
                     </Link>
@@ -568,13 +564,13 @@ export default function Home() {
                 onClick={() => setUpgradeModalOpen({
                   name: "Pro Engine",
                   icon: Zap,
-                  description: "Unlock the full neural processing power and advanced SaaS orchestration."
+                  description: "Unlock advanced analytics, automation and priority support."
                 })}
                 fullWidth
                 variant="outline"
                 color="teal"
                 size="md"
-                className="border-teal-500/30 text-teal-400 hover:bg-teal-500 hover:text-white transition-all font-black text-[10px] uppercase tracking-widest"
+                className="border-teal-500/30 text-teal-400 hover:bg-teal-500 hover:text-white transition-all font-bold text-[11px] uppercase tracking-wider"
               >
                 Upgrade to Pro Engine
               </Button>
@@ -596,7 +592,7 @@ export default function Home() {
                 </span>
                 Activity Feed
               </h3>
-              <span className="text-[10px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-widest">Live</span>
+              <span className="text-[11px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">Live</span>
             </div>
 
             <motion.div 
@@ -646,7 +642,7 @@ export default function Home() {
                     </div>
 
                     {/* Time */}
-                    <span className="text-[10px] font-medium text-slate-400 whitespace-nowrap shrink-0 mt-0.5">
+                    <span className="text-[11px] font-medium text-slate-400 whitespace-nowrap shrink-0 mt-0.5">
                       {event.time}
                     </span>
                   </motion.div>
@@ -658,9 +654,9 @@ export default function Home() {
               variant="ghost" 
               color="teal" 
               fullWidth 
-              className="mt-4 text-[11px] font-bold uppercase tracking-widest"
+              className="mt-4"
             >
-              View All Signals →
+              View all activity →
             </Button>
           </div>
         </div>

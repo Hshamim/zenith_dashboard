@@ -11,6 +11,7 @@ interface User {
   role: 'ADMIN' | 'MANAGER' | 'USER';
   subscription: 'free' | 'pro' | 'enterprise';
   avatar?: string | null;
+  workspaces?: { id: string; name: string; role: string }[];
 }
 
 interface AuthContextType {
@@ -29,10 +30,21 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [currentWorkspace, setCurrentWorkspace] = useState<{ id: string; name: string; role: string } | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+const DEFAULT_WORKSPACE = { id: 'ws1', name: 'Acme Corp', role: 'ADMIN' };
+
+/**
+ * `initialUser` is resolved on the server in the root layout. When it is
+ * provided (including `null` for "not signed in"), the first render already
+ * knows the auth state, so we skip the client round trip to /api/auth/session
+ * and the full-screen "Loading workspace..." spinner it used to cause.
+ */
+export function AuthProvider({ children, initialUser }: { children: React.ReactNode; initialUser?: User | null }) {
+  const hasServerSession = initialUser !== undefined;
+  const [user, setUser] = useState<User | null>(initialUser ?? null);
+  const [currentWorkspace, setCurrentWorkspace] = useState<{ id: string; name: string; role: string } | null>(
+    initialUser ? DEFAULT_WORKSPACE : null
+  );
+  const [isLoading, setIsLoading] = useState(!hasServerSession);
   const [isSwitching, setIsSwitching] = useState(false);
   const router = useRouter();
 
@@ -45,7 +57,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         
         // Mock workspace and subscription for legacy compatibility
         if (data.user && !currentWorkspace) {
-          setCurrentWorkspace({ id: 'ws1', name: 'Acme Corp', role: 'ADMIN' });
+          setCurrentWorkspace(DEFAULT_WORKSPACE);
         }
       } else {
         setUser(null);
@@ -58,7 +70,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    checkSession();
+    if (!hasServerSession) checkSession();
   }, []);
 
   useEffect(() => {
@@ -79,6 +91,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (res.ok) {
         const data = await res.json();
         setUser(data.user);
+        if (data.user && !currentWorkspace) setCurrentWorkspace(DEFAULT_WORKSPACE);
         return true;
       }
       return false;

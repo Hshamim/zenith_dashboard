@@ -36,19 +36,19 @@ class DebugErrorBoundary extends Component<Props, State> {
               <AlertCircle className="h-8 w-8 text-rose-500" />
             </div>
             
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-2 uppercase tracking-tight">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">
               Application Error
             </h2>
             
             <div className="bg-slate-50 dark:bg-slate-950 rounded-lg p-4 mb-6 border border-slate-100 dark:border-slate-800 text-left overflow-x-auto">
-              <p className="text-[11px] font-mono text-rose-500 font-bold mb-1 uppercase tracking-widest">Error Detail:</p>
+              <p className="text-[11px] font-mono text-rose-500 font-bold mb-1 uppercase tracking-wider">Error Detail:</p>
               <code className="text-[12px] text-slate-600 dark:text-slate-400 font-mono break-all whitespace-pre-wrap">
                 {this.state.error?.message || "An unknown error occurred"}
               </code>
             </div>
 
             <p className="text-sm text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">
-              The Zenith neural engine encountered an unhandled exception. 
+              Something went wrong while loading this page. 
               Our distributed ledger has been notified of the crash.
             </p>
 
@@ -59,7 +59,7 @@ class DebugErrorBoundary extends Component<Props, State> {
                 color="teal"
                 fullWidth
                 icon={RefreshCcw}
-                className="font-black uppercase tracking-widest h-12"
+                className="font-bold uppercase tracking-wider h-12"
               >
                 Reload Application
               </Button>
@@ -69,7 +69,7 @@ class DebugErrorBoundary extends Component<Props, State> {
                 color="white"
                 fullWidth
                 icon={Home}
-                className="font-black uppercase tracking-widest h-12"
+                className="font-bold uppercase tracking-wider h-12"
               >
                 Back to Safety
               </Button>
@@ -79,7 +79,7 @@ class DebugErrorBoundary extends Component<Props, State> {
       );
     }
 
-    return this.children;
+    return this.props.children;
   }
 }
 
