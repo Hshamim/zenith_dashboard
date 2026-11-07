@@ -144,6 +144,33 @@ export async function updateTaskColumn(taskId: string, newColumnId: string, newO
   revalidatePath('/apps/kanban');
 }
 
+/**
+ * Persist the final card order after a drag. Each entry is a column and the
+ * full, ordered list of task ids it should contain; every listed task gets
+ * that column and its index as `order`. Used for both same-column reorders
+ * (one entry) and cross-column moves (source + destination entries).
+ */
+export async function saveTaskPositions(columns: { columnId: string; taskIds: string[] }[]) {
+  const session = await requireAuth();
+  const userId = session.id;
+
+  const columnIds = [...new Set(columns.map(c => c.columnId))];
+  const owned = await prisma.column.count({ where: { id: { in: columnIds }, userId } });
+  if (owned !== columnIds.length) throw new Error('Column not found or access denied');
+
+  await prisma.$transaction(
+    columns.flatMap(c =>
+      c.taskIds.map((id, index) =>
+        prisma.task.update({
+          where: { id, userId },
+          data: { columnId: c.columnId, order: index },
+        })
+      )
+    )
+  );
+  revalidatePath('/apps/kanban');
+}
+
 export async function deleteTask(taskId: string) {
   const session = await requireAuth();
   await prisma.task.delete({
